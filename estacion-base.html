@@ -330,6 +330,114 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
 @media(max-width:760px){.pt52-card{padding:19px}.pt52-picker,.pc52-grid{grid-template-columns:1fr}.pt52-actions{align-items:stretch;gap:10px}.pt52-actions .btn{width:100%}.pt52-actions p{max-width:none}.mobile-bar{padding-left:4px;padding-right:4px;gap:0}.mobile-bar button{min-width:0;padding-left:3px;padding-right:3px;font-size:9px}.mobile-bar button{min-height:44px}.mobile-bar button span:last-child{font-size:clamp(8px,2.3vw,9px)}.pc52-details>div{grid-template-columns:90px minmax(0,1fr)}}
 </style>
 
+<style>
+.home-work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+.home-work-grid .card { margin: 0; min-width: 0; }
+.home-queue .card-heading, .home-profiles .card-heading { flex-wrap: wrap; }
+.home-queue h2, .home-profiles h2 { font-size: 19px; }
+.home-queue .card-heading p { margin-top: 4px; }
+.home-count {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.home-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.home-filter {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.home-filter span { margin-left: 3px; font-variant-numeric: tabular-nums; }
+.home-filter[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+.home-filter[data-home-agenda="vencidos"][aria-pressed="true"] { background: var(--bordo); border-color: var(--bordo); }
+.home-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-row:last-child { border-bottom: 0; }
+.home-row .avatar, .home-row-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--green-bg);
+  color: var(--green);
+}
+.home-row-icon svg { width: 16px; height: 16px; }
+.home-row-info { overflow-wrap: anywhere; }
+.home-row-info strong { font-size: 14px; }
+.home-row-info p { margin: 2px 0; color: var(--ink); font-size: 12px; }
+.home-row-info small, .home-list-note { color: var(--muted); font-size: 12px; }
+.home-row-info .home-overdue, .home-source-error { color: var(--bordo); }
+.home-row-info .home-overdue { font-weight: 650; }
+.home-row .btn { min-height: 35px; padding: 5px 10px; font-size: 12px; }
+.home-row-actions { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; justify-content: flex-end; max-width: 150px; }
+.home-row-actions .text-link { min-height: 30px; }
+.home-list-note { padding-top: 8px; }
+.home-source-error { padding-top: 8px; font-size: 12px; }
+.home-profiles { margin-bottom: 24px; }
+.home-profiles-due { border: 1px solid #b76c65; border-left: 4px solid var(--bordo); }
+.home-profiles-due .home-count { background: var(--bordo-bg); color: var(--bordo); }
+.home-profile-rows .rp-item:last-child { border-bottom: 0; }
+.home-profile-more { margin-top: 10px; }
+#home-refresh[aria-disabled="true"] { opacity: .68; cursor: progress; }
+@media (max-width: 1050px) {
+  .home-work-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 520px) {
+  .home-work-grid .card, .home-profiles { padding: 14px; }
+  .home-heading { align-items: center; gap: 8px; margin-bottom: 18px; }
+  .home-heading h1 { font-size: 24px; }
+  .home-heading .btn { margin-top: 0; padding-inline: 10px; }
+  .home-row-appointment { grid-template-columns: 32px minmax(0, 1fr); }
+  .home-row-actions { grid-column: 2; max-width: none; justify-content: flex-start; }
+  .home-row .btn, .home-row-actions .text-link { min-height: 40px; }
+}
+</style>
+<style>
+.dv54-confirm { margin-block: 12px 16px; padding: 12px 14px; border: 1px solid var(--border, #cbd8d5); border-radius: 10px; }
+.dv54-confirm p { margin: 0 0 7px; font-size: 13px; }
+[aria-labelledby="dv54-home-title"] { margin-bottom: 14px; }
+</style>
+<style>
+.eq-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px 12px; }
+.eq-item { margin-bottom:10px; }
+.eq-item-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.eq-item h3 { margin:0 0 3px; font-size:16px; }
+.eq-item p { margin:5px 0; }
+.eq-description { white-space:pre-wrap; overflow-wrap:anywhere; }
+.eq-warning { color:#8b370e; background:#fff0dc; }
+.eq-section { margin-bottom:16px; }
+.eq-result { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:8px; padding:10px 4px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+button.eq-result { width:100%; }
+#eq-tasacion summary { cursor:pointer; font-weight:700; }
+#eq-stock-search label, #eq-valuation label { display:grid; gap:5px; margin:9px 0; }
+#eq-summary { width:100%; min-height:160px; }
+@media (max-width:540px) { .eq-result { flex-wrap:wrap; } }
+</style>
 </head>
 <body>
 <div class="lockscreen" id="lockscreen">
@@ -364,10 +472,10 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
     <div class="wmsg-field">
       <div class="wmsg-label">Modelo de mensaje</div>
       <select id="wmsg-model">
-        <option>Corto y formal</option>
-        <option>Comercial</option>
-        <option>Descriptivo con detalles</option>
-        <option>Perfilador</option>
+        <option value="Corto y formal">Primer contacto</option>
+        <option value="Comercial">Proponer visita</option>
+        <option value="Descriptivo con detalles">Compartir detalles</option>
+        <option value="Perfilador">Entender la búsqueda</option>
       </select>
     </div>
     <div class="wmsg-field">
@@ -512,7 +620,7 @@ function pin33Lock(message){
   if(typeof ED!=='undefined'){ED.lead=ED.prop=null;ED.epoch++;}
   PIN44.epoch++;PIN44.candidate=null;PIN44.restoring=false;clearTimeout(PIN44.timer);
   Object.assign(PIN33,{token:'',nombre:'',expires:0,recordar:false,validated:false,busy:false});pin44ClearSaved();const accessButton=document.getElementById('lockbtn');if(accessButton)accessButton.disabled=false;
-  leadEpoch++;leadRequest=null;LEADS=null;CONTROL_LEADS=null;WMSG_CTX=null;GC.epoch++;GC.name='';GC.pending=null;GC.agenda=[];GC.anteriores=[];GC.detail=null;GC.loaded=false;RP.epoch++;RX.epoch++;SP.epoch++;BC.epoch++;current='';state=blank();dirReset();
+  leadEpoch++;leadRequest=null;LEADS=null;CONTROL_LEADS=null;WMSG_CTX=null;gcReset('');RP.epoch++;RX.epoch++;SP.epoch++;BC.epoch++;current='';state=blank();dirReset();eq55Reset();
   const panel=document.getElementById('panels');if(panel)panel.innerHTML='';
   for(const id of ['rp-banner','gc-pending','pin33-admin']){const el=document.getElementById(id);if(el)el.hidden=true;}
   const dialog=document.getElementById('gc-dialog');if(dialog?.open)dialog.close();
@@ -765,27 +873,24 @@ function decodeWhatsappHref(href){
   }catch(e){ }
   return out;
 }
-function detalleLinea(etiqueta,valor){
-  valor=String(valor||'').trim();
-  return valor ? '• '+etiqueta+': '+valor+'\n' : '';
-}
 const WMSG_ALT_PHRASES=[
-  'Te puedo orientar mejor si me contás si la buscás para vivir o como inversión.',
-  'También puedo pasarte alternativas similares si esta propiedad no termina de encajar con lo que buscás.',
-  'Lo ideal sería visitarla para que puedas ver bien distribución, estado y entorno.',
-  'Si estás comparando opciones, te puedo ayudar a ordenar ventajas y diferencias entre propiedades.',
-  'Esta propiedad puede ser interesante por ubicación, funcionalidad y potencial de reventa.',
-  'Para avanzar con más precisión, te consulto: qué zona priorizás y hasta qué presupuesto estás evaluando?',
-  'Si ya tenés una forma de pago definida, puedo decirte si esta opción se ajusta bien.',
-  'En caso de que estés buscando algo con renta, podemos analizar el potencial de alquiler.',
-  'Si querés, coordinamos una visita y después vemos juntos si realmente se adapta a lo que necesitás.',
-  'No te quiero marear con información de más, pero sí ayudarte a ver si vale la pena avanzar.',
-  'La propiedad sigue disponible, pero conviene revisar disponibilidad de visita con anticipación.',
-  'Te paso esta opción porque puede coincidir con lo que venís buscando.',
-  'Si no es exactamente lo que buscás, me sirve saberlo para enviarte opciones más acertadas.',
-  'Para no hacerte perder tiempo, primero confirmemos si la zona, el valor y las comodidades te cierran.',
-  'Si te parece, damos el próximo paso y coordinamos una visita breve para que puedas verla bien.'
+  '¿Qué fue lo que te llamó la atención del aviso?',
+  '¿La buscás para usarla vos o como inversión?',
+  '¿Qué dato te ayudaría a decidir si vale la pena visitarla?',
+  '¿Te queda mejor por la mañana o por la tarde? Con eso reviso horarios.',
+  '¿El valor está dentro de lo que venías pensando?',
+  '¿Qué zona priorizás si vemos otras opciones?',
+  '¿Qué es lo que sí o sí tendría que tener la propiedad?',
+  'Si esta opción no encaja, ¿qué tendría que cambiar para que te cierre?',
+  '¿La cochera es imprescindible o la evaluarías según la ubicación?',
+  '¿Estás comparando alguna otra propiedad? Podemos revisar las diferencias.',
+  '¿En qué plazo te gustaría resolver la búsqueda?',
+  '¿Ya tenés definida la forma de pago? Así puedo revisar qué opciones tienen sentido.',
+  'Si es para renta, podemos revisar el alquiler estimado y los gastos para comparar.',
+  '¿Qué te gustó de la visita y qué te hizo dudar?',
+  '¿Seguís buscando por la misma zona o cambió algo desde que hablamos?'
 ];
+
 function renderWhatsappAltPhrases(){
   const box=$('#wmsg-phrases');
   if(!box)return;
@@ -807,14 +912,14 @@ function withPropertyLink(texto,link){
   return texto+'\n\nFicha de la propiedad:\n'+link;
 }
 async function loadWhatsappPropertyData(ctx){
-  if(!ctx || !ctx.propiedad || ctx.link)return ctx;
+  if(!ctx||!wmsgPropertyName(ctx.propiedad))return ctx;
   try{
     const d=await crmGet('propiedadMensaje',{propiedad:ctx.propiedad});
     const p=d&&d.propiedad?d.propiedad:{};
     if(p&&Object.keys(p).length){
       ctx.tipo=ctx.tipo||p.tipo||'';
       ctx.zona=ctx.zona||p.zona||'';
-      ctx.dorms=ctx.dorms||p.dorms||'';
+      if(String(p.dorms??'').trim())ctx.dorms=p.dorms;
       ctx.banos=ctx.banos||p.banos||'';
       ctx.m2=ctx.m2||p.m2||'';
       ctx.cochera=ctx.cochera||p.cochera||'';
@@ -827,75 +932,78 @@ async function loadWhatsappPropertyData(ctx){
 }
 
 
-function defaultWhatsappMessageBaseV27(ctx,modelo){
-  const nombre=(ctx.nombre||'').split(/\s+/)[0]||'';
-  const saludo=nombre?('Hola '+nombre+', cómo estás?'):'Hola, cómo estás?';
-  const asesor=current||ctx.vendedor||'';
-  const firma=asesor?('Soy '+asesor+', de Lurati Consultora Inmobiliaria.'):'Te escribo de Lurati Consultora Inmobiliaria.';
-  const prop=String(ctx.propiedad||'la propiedad que consultaste').trim();
-  const link=ctx.link?('\n\n'+ctx.link):'';
-  const tipo=String(ctx.tipo||'').trim();
-  const zona=String(ctx.zona||'').trim();
-  const dorms=String(ctx.dorms||'').trim();
-  const banos=String(ctx.banos||'').trim();
-  const m2=String(ctx.m2||'').trim();
-  const precio=String(ctx.precio||'').trim();
-  const cochera=String(ctx.cochera||'').trim();
-  const exterior=String(ctx.exterior||'').trim();
-
-
-  if(modelo==='Comercial'){
-    return saludo+'\n\n'+
-      firma+'\n\n'+
-      'Vi tu consulta por '+prop+'. Es una propiedad interesante por su ubicación, distribución y potencial, especialmente si estás buscando una opción para vivienda o inversión.\n\n'+
-      'Si querés, puedo pasarte más detalles y también coordinar una visita para que la conozcas personalmente.\n\n'+
-      'Tenés disponibilidad esta semana para verla?'+
-      (ctx.link?'\n\nFicha con más información:'+link:'');
-  }
-
-
-  if(modelo==='Descriptivo con detalles'){
-    let datos='';
-    datos+=detalleLinea('Tipo',tipo);
-    datos+=detalleLinea('Zona',zona);
-    datos+=detalleLinea('Dormitorios',dorms);
-    datos+=detalleLinea('Baños',banos);
-    datos+=detalleLinea('Superficie',m2?m2+' m²':'');
-    datos+=detalleLinea('Cochera',cochera);
-    datos+=detalleLinea('Balcón / patio / terraza',exterior);
-    datos+=detalleLinea('Valor',precio);
-    datos=datos.trim();
-
-
-    return saludo+'\n\n'+
-      'Te paso información de la propiedad que consultaste:\n\n'+
-      'Propiedad: '+prop+'\n'+
-      (datos?datos+'\n\n':'')+
-      'Es una opción que puede funcionar muy bien para quienes buscan una propiedad en esa zona, ya sea para vivir, invertir o analizar una buena oportunidad de compra.\n\n'+
-      (ctx.link?'También te comparto la ficha con más información:'+link+'\n\n':'')+
-      'Si te interesa, podemos coordinar una visita para que la veas personalmente. Qué día te quedaría cómodo?';
-  }
-
-
-  if(modelo==='Perfilador'){
-    return saludo+'\n\n'+
-      'Antes de coordinar, te consulto dos datos para orientarte mejor:\n\n'+
-      '- La buscás para vivir o como inversión?\n'+
-      '- Tenés un presupuesto aproximado definido?\n\n'+
-      'Con eso puedo decirte si '+prop+' encaja bien con lo que necesitás o si conviene pasarte alguna alternativa similar.'+
-      (ctx.link?'\n\nFicha de la propiedad:'+link:'');
-  }
-
-
-  return saludo+'\n\n'+
-    'Te escribo de Lurati Consultora Inmobiliaria por la consulta que hiciste sobre '+prop+'.\n\n'+
-    'La propiedad se encuentra disponible. Te puedo pasar más información y, si te interesa avanzar, coordinamos una visita.\n\n'+
-    'Te gustaría que veamos disponibilidad para visitarla?'+
-    (ctx.link?'\n\nFicha con más información:'+link:'');
+function wmsgIntroduction(ctx){
+  const nombre=String(ctx.nombre||'').trim().split(/\s+/)[0];
+  const asesor=String(current||ctx.vendedor||'').trim().split(/\s+/)[0];
+  return (nombre?'Hola '+nombre+', ¿cómo estás?':'Hola, ¿cómo estás?')+
+    (asesor?' Soy '+asesor+', de Lurati Consultora Inmobiliaria.':' Te escribo de Lurati Consultora Inmobiliaria.');
 }
-
-
-
+function wmsgPropertyName(value){
+  const name=String(value||'').trim();
+  return /^(?:sin (?:datos?|propiedad|definir|especificar)|n\/a|[-—]|general|consulta general|propiedad consultada|propiedad (?:a definir|sin definir)|búsqueda por actualizar)$/i.test(name)?'':name;
+}
+function wmsgBuyerDetails(ctx){
+  const value=v=>{
+    const text=String(v??'').trim();
+    return /^(?:[-—]|n\/a|no informado|sin dato[s]?|no especificado|null|undefined|false)$/i.test(text)?'':text;
+  };
+  const affirmative=v=>/^(?:sí|si|true|1|con cochera|incluida)$/i.test(v);
+  const negative=v=>/^(?:no\b|sin\b|false$|0$)/i.test(v);
+  const rawExterior=value(ctx.exterior);
+  const exterior=negative(rawExterior)?'':affirmative(rawExterior)?'Espacio exterior':rawExterior;
+  const rawParking=value(ctx.cochera);
+  const parking=negative(rawParking)?'':affirmative(rawParking)?'Sí':rawParking;
+  const rawDorms=value(ctx.dorms);
+  const dorms=/^(?:0|mono(?:ambiente)?)$/i.test(rawDorms)?'Monoambiente':rawDorms;
+  const surface=value(ctx.m2);
+  const price=value(ctx.precio);
+  return {
+    exterior,parking,dorms,
+    banos:value(ctx.banos)==='0'?'':value(ctx.banos),
+    surface:surface==='0'?'':/^[1-9]\d*(?:[.,]\d+)?$/.test(surface)?surface+' m²':surface,
+    price:/[\d\]]/.test(price)&&/(?:USD|U\$S|US\$|ARS|\$|dólares|pesos|\[VALOR\])/i.test(price)?price:'',
+    zone:value(ctx.zona)
+  };
+}
+function defaultWhatsappMessageBaseV27(ctx,modelo){
+  const prop=wmsgPropertyName(ctx.propiedad);
+  const {exterior,parking,dorms,banos,surface,price,zone}=wmsgBuyerDetails(ctx);
+  const intro=wmsgIntroduction(ctx);
+  const thanks=prop?'Vi que consultaste por '+prop+'.':'Gracias por escribirnos.';
+  if(modelo==='Comercial'){
+    const outside=/^(?:con )?(balcón|patio|terraza|jardín|espacio exterior)$/i.exec(exterior)?.[1].toLowerCase();
+    const rooms=/^[1-9]\d*$/.test(dorms)?dorms+(dorms==='1'?' dormitorio':' dormitorios'):'';
+    const hasParking=/^(?:sí|[1-9]\d*|cubierta|semicubierta|descubierta|doble)$/i.test(parking);
+    const features=[outside,hasParking?'cochera':'',rooms].filter(Boolean).slice(0,2);
+    const tip=features.length?' Cuenta con '+features.join(' y ')+'.':'';
+    const close=prop
+      ?'Si te gustaría conocerla, ¿te queda mejor por la mañana o por la tarde? Con eso reviso horarios para una visita.'
+      :'¿Ya tenés alguna propiedad en vista? Pasame la dirección o el link y te ayudo a revisarla.';
+    return withPropertyLink(intro+'\n\n'+thanks+tip+'\n\n'+close,ctx.link);
+  }
+  if(modelo==='Descriptivo con detalles'){
+    const facts=[
+      ['Zona',zone],
+      [dorms==='Monoambiente'?'Distribución':'Dormitorios',dorms],
+      ['Baños',banos],['Superficie',surface],['Cochera',parking],
+      ['Exterior',exterior],['Valor publicado',price]
+    ].filter(([,v])=>v).map(([label,v])=>'• '+label+': '+v);
+    const details=facts.length?'\n\nTe dejo los datos para que puedas compararla:\n'+facts.join('\n'):'';
+    const close=prop?'¿Hay algún detalle que para vos sea decisivo antes de coordinar una visita?'
+      :'¿Me pasás el link o la dirección del aviso para mandarte la ficha correcta?';
+    return withPropertyLink(intro+'\n\n'+thanks+details+'\n\n'+close,ctx.link);
+  }
+  if(modelo==='Perfilador'){
+    const question=prop
+      ?'¿Qué te llamó la atención de esta propiedad: la zona, el valor o algo de la distribución? Con eso te puedo decir qué vale la pena mirar y, si hace falta, acercarte opciones parecidas.'
+      :'¿Qué zona estás priorizando y qué es lo que más te importa encontrar? Con eso te puedo orientar mejor.';
+    return withPropertyLink(intro+'\n\n'+thanks+'\n\n'+question,ctx.link);
+  }
+  const close=prop
+    ?'¿Querés que te cuente un poco más por acá o preferís que revise horarios para verla?'
+    :'¿Me pasás el link o la dirección de la propiedad que viste? Así te paso la información correcta.';
+  return withPropertyLink(intro+'\n\n'+thanks+' '+close,ctx.link);
+}
 
 function leadFromId(id){return LEADS&&LEADS.find(x=>String(x.id||'').toLowerCase()===String(id||'').toLowerCase());}
 async function openWhatsappComposer(a){
@@ -908,8 +1016,8 @@ async function openWhatsappComposer(a){
   if(!l&&typeof clienteActualSug==='function')l=clienteActualSug();
   WMSG_CTX={
     id:id||(l&&l.id)||'', vendedor:current||'', nombre:(l&&l.nombre)||'', telefono:(l&&l.tel)||decoded.phone||'',
-    propiedad:(l&&l.propiedad)||'Propiedad consultada', tipo:(l&&l.tipo)||'', zona:(l&&l.perfil&&(l.perfil.zona||l.perfil.busca))||'',
-    dorms:(l&&l.dorms)||'', banos:'', m2:'', cochera:'', exterior:'', precio:'', link:(l&&l.link)||'', originalText:decoded.text||'', isRecontactar:!!a.classList.contains('recontactar')
+    propiedad:(l&&l.propiedad)||'Propiedad consultada', tipo:(l&&l.tipo)||'', zona:'',
+    dorms:l?.dorms??'', banos:'', m2:'', cochera:'', exterior:'', precio:'', link:(l&&l.link)||'', originalText:decoded.text||'', isRecontactar:!!a.classList.contains('recontactar')
   };
   $('#gc-wa-next').innerHTML='<button type="button" class="btn ghost" data-client="'+esc(WMSG_CTX.id)+'">Ficha del cliente</button><button type="button" class="btn ghost" data-schedule="'+esc(WMSG_CTX.id)+'">Agendar próximo paso</button>';
   $('#wmsg-client').textContent=(WMSG_CTX.nombre||'Cliente')+(WMSG_CTX.id?' · '+WMSG_CTX.id:'');
@@ -927,21 +1035,19 @@ async function openWhatsappComposer(a){
   wa42Enqueue(WMSG_CTX);
 
 
-  // Recupera en segundo plano la ficha/link puntual desde 00_Propiedades_Todos.
-  // No retrasa la carga general de leads.
-  const before=$('#wmsg-text').value;
+  // Usá la ficha en segundo plano y conservá cualquier texto que el asesor haya editado.
   const composerContext=WMSG_CTX;
+  const snapshot={...composerContext};
   await loadWhatsappPropertyData(composerContext);
   if(WMSG_CTX!==composerContext||!$('#wmsg-overlay').classList.contains('open'))return;
-  if(WMSG_CTX.link){
-    const actual=$('#wmsg-text').value;
-    // Si el vendedor no cambió el texto mientras cargaba, regeneramos el modelo.
-    // Si ya estaba editando, solo agregamos la ficha al final sin pisar su trabajo.
-    if(actual===before&&!$('#wmsg-template-box')?.open) refreshWhatsappMessage();
-    else $('#wmsg-text').value=wmsgMessageText(actual);
-  }
+  const modelo=$('#wmsg-model').value;
+  const actual=$('#wmsg-text').value;
+  const anterior=wmsgMessageText(getLocalSavedMsg(snapshot,modelo)||defaultWhatsappMessage(snapshot,modelo),snapshot,modelo);
+  if(actual===anterior&&!$('#wmsg-template-box')?.open)refreshWhatsappMessage();
+  else if(actual.trim())$('#wmsg-text').value=wmsgMessageText(actual);
   updateIosWhatsappLink();
 }
+
 function closeWhatsappComposer(){const el=$('#wmsg-overlay');if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');}}
 
 
@@ -982,7 +1088,12 @@ const FRASES_V=[["¿Le interesa la propiedad?","Contame qué estás buscando y t
 const PREG_C=["¿Hace cuánto que tenés la propiedad?","¿Está habitada, alquilada o libre?","¿Qué te lleva a pensar en vender o mudarte?","¿Cuántos ambientes, baños y cochera tiene?","¿Qué metros aproximados y en qué estado está?","¿Tenés la documentación al día?","¿Tenés un valor pretendido o querés que te orientemos?","¿Aceptarías permuta o financiación?","¿Está publicada con otra inmobiliaria?","¿Aceptarías fotos y video profesional?"];
 const PREG_V=["¿Para qué buscás la propiedad: vivienda, inversión, mudanza?","¿Qué zona o zonas preferís?","¿Cuántos dormitorios necesitás como mínimo?","¿Tenés un presupuesto definido (mínimo y máximo)?","¿Cómo pensás pagar: contado, crédito, permuta?","¿En qué plazo querés concretar?","¿Tenés que vender algo antes de comprar?","¿Qué es lo que NO puede faltar en la propiedad?"];
 const MSGS_C=[["green","Referido · conocido","Hola [Nombre], ¿cómo va? Estoy trabajando en Lurati con clientes que buscan comprar en la zona. Si sabés de alguien pensando en vender, lo asesoramos con una tasación seria y sin compromiso. Cualquier dato me sirve. ¡Gracias!"],["green","Referido · profesional","Hola [Nombre], un gusto. Trabajo en Lurati. Como tratás con muchas familias y propietarios, te dejo el canal abierto: si alguno necesita vender o tasar, lo atendemos con seriedad. Encantado de devolver la mano."],["bordo","Propietario · aviso propio","Hola, buenos días. Vi la propiedad de [zona] en venta. Soy [Nombre] de Lurati. Trabajamos con clientes activos para esa zona. Sin presionar: podemos verla sin compromiso y darte un valor real y una estrategia. ¿Coordinamos?"],["bordo","Propietario · tras referido","Hola [Nombre], me pasó tu contacto [referidor]. Soy [Nombre] de Lurati. Entiendo que evaluás qué hacer con la propiedad de [zona]. Podemos orientarte con un valor real, sin compromiso. ¿Cuándo charlamos?"]];
-const MSGS_V=[["green","Primer contacto · consulta","Hola [Nombre], gracias por tu consulta por [propiedad]. Soy [Nombre] de Lurati. ¿Te viene bien que te haga un par de preguntas para mostrarte las mejores opciones? ¿Buscás para vivienda o inversión?"],["green","Coordinar visita","Hola [Nombre], tengo disponible la propiedad de [dirección] para que la veas. ¿Qué día te queda cómodo esta semana, [opción 1] o [opción 2]?"],["bordo","Ofrecer alternativas","Hola [Nombre], además de la que consultaste tengo 2 opciones parecidas en la zona que te pueden interesar. ¿Te las paso por acá o las vemos juntos?"],["bordo","Seguimiento post-visita","Hola [Nombre], ¿qué te pareció la propiedad que visitamos? Cualquier duda la vemos. Si querés, te muestro alguna alternativa más para comparar."]];
+const MSGS_V=[
+  ['green','Primer contacto · consulta','Hola [cliente], ¿cómo estás? Soy [asesor], de Lurati Consultora Inmobiliaria. Vi que consultaste por [propiedad]. ¿Querés que te cuente un poco más por acá o preferís que revise horarios para verla?'],
+  ['green','Coordinar visita','Hola [cliente], para ver [dirección], ¿te viene mejor por la mañana o por la tarde? Con eso reviso horarios y te paso opciones.'],
+  ['bordo','Ofrecer alternativas','Hola [cliente], si [propiedad] no termina de encajar, ¿qué cambiarías primero: zona, valor o distribución? Con eso puedo buscarte opciones más acertadas.'],
+  ['bordo','Seguimiento post-visita','Hola [cliente], ¿con qué impresión te quedaste después de ver [propiedad]? Si hubo algo que te hizo dudar, lo podemos revisar antes de que decidas si avanzar.']
+];
 const OBJS_C=[["No estoy apurado.","Mejor: sin apuro se vende mejor y al mejor precio. Te dejamos una tasación para que decidas cuando quieras."],["Quiero probar vender yo.","Perfecto, probalo. Solo tené el valor real de referencia, te lo damos sin compromiso para no regalar ni espantar compradores."],["Otra inmobiliaria me dijo más.","Un valor alto que no se concreta cuesta meses. Te mostramos con datos por qué proponemos ese número."],["No quiero carteles.","Sin problema. Trabajamos con portales, base de clientes y redes. El cartel es opcional."],["No quiero exclusividad.","Lo charlamos. Te explicamos qué cambia con y sin exclusividad para que elijas con información."],["Todavía no sé si vender.","La tasación te ayuda a decidir. No te compromete a nada."]];
 const OBJS_V=[["Está muy caro.","¿Comparado con qué? Te muestro valores reales de la zona para que veas cómo está posicionada esta propiedad."],["Lo tengo que pensar.","Perfecto, es una decisión importante. ¿Qué es puntualmente lo que querés evaluar? Así te acerco la info que te falta para decidir."],["Quiero ver más opciones.","Buenísimo, para eso estoy. Dejame afinar qué buscás y te traigo 2 o 3 que realmente encajen con vos."],["Voy a seguir mirando solo.","Te entiendo. Te dejo el dato y, si querés, te aviso apenas entra algo que encaje con lo tuyo, sin compromiso."],["Necesito venderla a la mía primero.","Lo podemos coordinar. Te ayudo a tasar y vender la tuya mientras avanzamos con esta, para que no se te escape."],["No tengo todo el dinero ahora.","Veamos las opciones: hay propiedades aptas para crédito, financiación del dueño o permuta. ¿Cuánto tenés disponible para arrancar?"],["¿Y si encuentro algo mejor después?","Es válido. Por eso definimos bien qué buscás: si esta cumple lo que es importante para vos, esperar puede costarte la oportunidad."],["La ubicación no me convence del todo.","¿Qué es lo que te preocupa de la zona? A veces hay datos del barrio que cambian la mirada, y si no, busco en la ubicación que prefieras."],["Quiero consultarlo con mi familia/pareja.","Claro, es lo ideal. ¿Coordinamos una visita juntos para que la vean los dos y resuelvan con toda la info?"],["Vi otras más baratas en internet.","Puede ser, pero no todas están en el mismo estado ni tienen los papeles al día. Te muestro por qué esta es una compra segura."]];
 const CHECK_C=["Nombre del propietario","Teléfono","Dirección","Tipo de inmueble","Dormitorios y baños","Metros aproximados","Estado y antigüedad","Ocupación (libre/habitada/alquilada)","Documentación al día","Valor pretendido","Motivo de venta y urgencia","¿Permuta/financiación?","¿Publicada con otra inmobiliaria?","Próximo paso acordado"];
@@ -1072,6 +1183,8 @@ function renderPanel(){
   else if(id==="v-sugerencias"){h=sugerenciasPanel();}
   else if(id==="v-editar"){h=edPanel();}
   else if(id==="v-direccion"){h=dirPanel();}
+  else if(id==="v-equipo-tareas"){h=eq55TasksPanel();}
+  else if(id==="v-equipo-cruce"&&eq55Can()){h=eq55CrucePanel();}
   else if(id==="v-busquedas"){h=bcPanel();}
   else if(id==="v-perfil"){h=td49Panel();}
   else if(id==="v-visitas"){h=visitaPanel();}
@@ -1094,11 +1207,13 @@ function renderPanel(){
   if(id==="v-plan")appendReport();
   if(id==="p-stock")loadStock();
   if(id==="p-estados")spLoad();
-  if(id==="v-inicio"){renderHomeContent();h50Load();}
+  if(id==="v-inicio")h50Refresh();
   if(id==="v-actividad"){renderActivityContent();loadLeads(false,{full:true});}
   if(id==="v-leads")loadLeads();
   if(id==="v-sugerencias")loadSugerencias();
   if(id==="v-direccion")dirLoad();
+  if(id==="v-equipo-tareas")eq55Load();
+  if(id==="v-equipo-cruce"&&eq55Can()){eq55RestorePlan();eq55Catalog();}
   if(id==="v-busquedas")bcLoad();
   if(id==="v-perfil")td49Render();
   if(id==="v-tareas")loadPendientes();
@@ -1292,31 +1407,11 @@ function clearTurboCache(){
 // Pendiente de contactar = sin contactar y NO descartado (Perdido)
 function pendienteContacto(l){return esNoContactado(l)&&(l.estado||"").trim()!=="Perdido";}
 function sortLeads(arr){return arr.slice().sort((a,b)=>(b.orden||0)-(a.orden||0));}
-// Arma el link de WhatsApp con mensaje preestablecido (omite tipo/dorms si faltan)
-function dormsTxt(d){
-  d=String(d||"").trim(); if(!d)return"";
-  if(d==="0")return"un monoambiente";
-  if(d==="1")return"1 dormitorio";
-  return d+" dormitorios";
-}
 function waLink(l){
-  if(!l.tel)return"";
-  const nombre=(l.nombre||"").split(/\s+/)[0]||"";
-  const tipo=(l.tipo||"").trim();
-  const prop=(l.propiedad||"").trim();
-  const dorms=dormsTxt(l.dorms);
-  let frase="Recibimos una consulta suya";
-  if(tipo&&prop)frase+=" por el "+tipo+" de calle "+prop;
-  else if(prop)frase+=" por la propiedad de calle "+prop;
-  if(dorms)frase+=", compuesta de "+dorms;
-  frase+=".";
-  let msg="Hola "+nombre+", ¿cómo le va?\n"+
-    "Mi nombre es "+(current||"")+", de Lurati Inmobiliaria.\n"+
-    frase+" Por sus características, es una buena alternativa tanto para vivienda propia como para inversión. ¿Qué día le queda cómodo para coordinar una visita?";
-  if(l.link)msg+="\n\nFicha de la propiedad: "+l.link;
-  return "https://wa.me/"+esc(l.tel)+"?text="+encodeURIComponent(msg);
+  if(!l.tel)return '';
+  const msg=defaultWhatsappMessageBaseV27(l,'Corto y formal');
+  return 'https://wa.me/'+esc(l.tel)+'?text='+encodeURIComponent(msg);
 }
-
 
 function renderLeadsCRMBase(){
   const list=$('#leadslist'); if(!list)return;
@@ -1541,11 +1636,10 @@ function waAyuda(l){
   return "https://wa.me/"+esc(l.tel)+"?text="+encodeURIComponent(msg);
 }
 function waRecontacto(l){
-  if(!l.tel)return"";
-  const nombre=(l.nombre||"").split(/\s+/)[0]||"";
-  const msg="Hola "+nombre+", ¿cómo le va? Soy "+(current||"")+" de Lurati. ¿Sigue en la búsqueda de una propiedad? Tengo novedades que pueden interesarle.";
-  return "https://wa.me/"+esc(l.tel)+"?text="+encodeURIComponent(msg);
+  if(!l.tel)return '';
+  return 'https://wa.me/'+esc(l.tel)+'?text='+encodeURIComponent(wmsgRecontacto(l));
 }
+
 /* ============ MATCH PERFIL ↔ PROPIEDADES (Sugerencias) ============ */
 function numPresupJS(v){ const n=Number(String(v||"").replace(/[^\d.]/g,"")); return isNaN(n)?0:n; }
 function numDormsJS(v){ v=String(v||"").trim().toLowerCase(); if(v==="mono"||v==="0")return 0; const m=v.match(/\d+/); return m?parseInt(m[0]):null; }
@@ -1800,10 +1894,14 @@ function clGrupoNav(id){
 }
 function renderNav(){
   const primary=[...COMMERCIAL_NAV];if(dv45Can())primary.push(['c-duenos','Dueños vende','capture']);
+  primary.push(['v-equipo-tareas',eq55Can()?'Tareas del equipo':'Mis tareas','tasks']);
   const extras=[['v-compartidos','Perfiles cargados','profile'],['v-tareas','Pendientes de clientes','tasks'],['v-perfil','Tablero comercial','activity'],['v-recuperar','Mis reactivaciones','leads'],['v-sugerencias','Buscar alternativas','suggest'],['v-mensajes','Modelos de mensajes','messages'],['p-estados','Estado de propiedades','control'],['c-trabajo','Captación','capture'],['v-actividad','Mi actividad','activity']];
   if(['Stefano','Flavia'].includes(current))extras.push(['v-editar','Corregir consultas','leads']);
   if(bcSoloStefano())extras.push(['v-busquedas','Búsquedas de clientes','leads']);
-  const equipo=[];if(current==='Stefano')equipo.push(['v-direccion','Dirección comercial','activity'],['v-reactivar','Reactivación y equipo','suggest']);if(esSupervisor())equipo.push(['v-control','Supervisión','control']);
+  const equipo=[];
+  if(eq55Can())equipo.push(['v-direccion','Dirección comercial','activity'],['v-equipo-cruce','Compradores y tasaciones','suggest']);
+  if(current==='Stefano')equipo.push(['v-reactivar','Reactivación y equipo','suggest']);
+  if(esSupervisor())equipo.push(['v-control','Supervisión','control']);
   const guides=[['v-guion','Conversación con compradores'],['v-obj','Objeciones de venta'],['v-plan','Proceso de venta'],['c-guion','Conversación de captación'],['c-msg','Mensajes de captación'],['c-obj','Objeciones de captación'],['c-check','Datos para captar'],['c-plan','Proceso de captación']];
   const button=(n,main)=>{const on=main?clGrupoNav(activeNav)===n[0]:activeNav===n[0];const count=n[0]==='v-leads'&&LEADS?LEADS.filter(l=>pendienteContacto(l)).length:n[0]==='v-perfil'&&TD49.owner===current&&TD49.data?TD49.data.totalClientesConPendientes:0;return '<button type="button" data-go="'+n[0]+'" class="'+(on?'active':'')+'" '+(activeNav===n[0]?'aria-current="page"':'')+'><span class="nav-icon">'+icon(n[2]||'arrow')+'</span><span class="nav-caption">'+n[1]+'</span>'+(count?'<span class="nav-count">'+count+'</span>':'')+'</button>';};
   const section=(title,items)=>'<details class="nav-guide" '+(items.some(n=>n[0]===activeNav)?'open':'')+'><summary>'+title+'</summary>'+items.map(n=>button(n,false)).join('')+'</details>';
@@ -1819,7 +1917,7 @@ function go(id){
   if(id==='c-duenos'&&!dv45Can())return;
   if(activeNav==='v-cliente'&&id!=='v-cliente'&&!clMayLeave())return;
   if(id==='v-editar'&&!edCanLead())return;
-  if(id==='v-direccion'&&current!=='Stefano')return;
+  if(['v-direccion','v-equipo-cruce'].includes(id)&&!eq55Can())return;
   if(id==='v-busquedas'&&!bcSoloStefano())return;
   if(id==='v-control'&&!esSupervisor())return;
   if(id==='v-reactivar'&&current!=='Stefano')return;
@@ -1888,9 +1986,15 @@ async function loadLeads(force,options){
 async function loadPendientes(){await loadLeads(false,{full:true});if(LEADS_MODE==='completo')renderPendientes();}
 async function loadSugerencias(){await loadLeads(false,{full:true});if(LEADS_MODE==='completo'){renderSugerencias();fillSugCliSelect();ensureStockForMatch();}}
 const MESSAGE_MODELS=['Corto y formal','Comercial','Descriptivo con detalles','Perfilador'];
+const MESSAGE_MODEL_LABELS={
+  'Corto y formal':'Primer contacto',
+  'Comercial':'Proponer visita',
+  'Descriptivo con detalles':'Compartir detalles',
+  'Perfilador':'Entender la búsqueda'
+};
 function messagesPanel(){
   const ctx={vendedor:current,nombre:'[NOMBRE]',propiedad:'[PROPIEDAD]',link:'[LINK DE LA PROPIEDAD]',tipo:'[TIPO]',zona:'[ZONA]',dorms:'[DORMITORIOS]',banos:'[BAÑOS]',m2:'[SUPERFICIE]',cochera:'[COCHERA]',precio:'[VALOR]'};
-  return '<div class="eyebrow">Herramientas para conversar</div><h3>Mensajes</h3><p class="sub">'+(wmsgHasRecontacto()?'Cinco modelos para orientar la conversación. Recontacto retoma la búsqueda sin agregar la propiedad anterior.':'Cuatro modelos para orientar la conversación. Desde cada lead se completan con los datos del cliente y la ficha de su propiedad.')+'</p><div class="card">'+wmsgModels().map((m,i)=>'<details class="message-model" '+(!i?'open':'')+'><summary>'+m+'</summary><pre>'+esc(defaultWhatsappMessage(ctx,m))+'</pre><button type="button" class="btn ghost" data-copy-model="'+i+'">Copiar modelo</button></details>').join('')+'</div><details class="card"><summary style="cursor:pointer;font-weight:600">Frases alternativas para copiar · 15</summary><p class="local-note">Elegí una frase según la conversación. No se agrega automáticamente al mensaje.</p><div class="messages-phrases">'+WMSG_ALT_PHRASES.map((p,i)=>'<div class="wmsg-phrase"><span>'+esc(p)+'</span><button type="button" class="wmsg-copy-phrase" data-phrase="'+i+'">Copiar</button></div>').join('')+'</div></details>';
+  return '<div class="eyebrow">Herramientas para conversar</div><h3>Mensajes</h3><p class="sub">'+(wmsgHasRecontacto()?'Cinco modelos para orientar la conversación. Recontacto retoma la búsqueda sin agregar la propiedad anterior.':'Cuatro modelos para orientar la conversación. Desde cada lead se completan con los datos del cliente y la ficha de su propiedad.')+'</p><div class="card">'+wmsgModels().map((m,i)=>'<details class="message-model" '+(!i?'open':'')+'><summary>'+esc(MESSAGE_MODEL_LABELS[m]||m)+'</summary><pre>'+esc(defaultWhatsappMessage(ctx,m))+'</pre><button type="button" class="btn ghost" data-copy-model="'+i+'">Copiar modelo</button></details>').join('')+'</div><details class="card"><summary style="cursor:pointer;font-weight:600">Frases alternativas para copiar · 15</summary><p class="local-note">Elegí una frase según la conversación. No se agrega automáticamente al mensaje.</p><div class="messages-phrases">'+WMSG_ALT_PHRASES.map((p,i)=>'<div class="wmsg-phrase"><span>'+esc(p)+'</span><button type="button" class="wmsg-copy-phrase" data-phrase="'+i+'">Copiar</button></div>').join('')+'</div></details>';
 }
 function activityPanel(){return '<div class="eyebrow">Tu trabajo registrado</div><h3>Mi actividad</h3><p class="sub">Revisá el estado de tus consultas y los registros de captación y visitas.</p><div id="activity-content"></div>';}
 function renderActivityContent(){
@@ -1904,7 +2008,6 @@ document.addEventListener('click',async e=>{
   if(!b)return;
   if(b.id==='mobile-more'){const open=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',String(open));}
   if(b.id==='drawer-close'){document.body.classList.remove('menu-open');$('#mobile-more').setAttribute('aria-expanded','false');}
-  if(b.id==='home-refresh'||b.id==='home-retry'){await h50Load(true);}
   if(b.id==='home-history'||b.id==='lead-history')leadHistory();
   if(b.id==='wmsg-confirm-contact')confirmWhatsappContact();
   if(b.dataset.copyModel!==undefined){const models=$('#panels').querySelectorAll('.message-model pre');try{await navigator.clipboard.writeText(models[Number(b.dataset.copyModel)].textContent);b.textContent='Copiado';}catch(_){b.textContent='Seleccioná el texto para copiar';}}
@@ -2037,9 +2140,9 @@ document.addEventListener('input',e=>{if(e.target.id==='bc-search'){BCF.search=e
 
 
 /* v50 · Inicio liviano, progreso con datos reales y recuperación de guardados. */
-let H50={owner:'',epoch:0,data:null,loading:false,error:'',readAt:0};
+let H50={owner:'',epoch:0,data:null,loading:false,error:'',readAt:0,agendaFilter:'',allProfiles:false};
 let GC50={owner:'',epoch:0,checking:false,status:null,error:'',issue:null,tries:0,timer:0};
-function h50Reset(owner=current){H50={owner,epoch:H50.epoch+1,data:null,loading:false,error:'',readAt:0};}
+function h50Reset(owner=current){H50={owner,epoch:H50.epoch+1,data:null,loading:false,error:'',readAt:0,agendaFilter:'',allProfiles:false};}
 function gc50ArchiveKey(who){return 'lurati_gestiones_revisar_v50_'+who;}
 function gc50Reset(owner=current){clearTimeout(GC50.timer);GC50={owner,epoch:GC50.epoch+1,checking:false,status:null,error:'',issue:null,tries:0,timer:0};try{GC50.issue=(JSON.parse(localStorage.getItem(gc50ArchiveKey(owner))||'[]').filter(x=>!x.revisada).slice(-1)[0])||null;}catch(_){};}
 function m50Percent(value){return typeof value==='number'&&Number.isFinite(value)?Math.max(0,Math.min(100,Math.round(value))):null;}
@@ -2048,23 +2151,126 @@ function m50HTML(m){
  const items=[['agilidad','Contacto en 10 min','clock'],['contacto','Consultas con contacto','messages'],['perfiles','Búsquedas listas','profile']];
  return '<section class="m50-progress" aria-label="Tu avance comercial de los últimos treinta días"><div class="m50-title"><div><h2>Tu avance comercial</h2><p>Últimos 30 días · Cada contacto y cada búsqueda completa suman.</p></div><span>Datos del CRM</span></div><div class="m50-grid">'+items.map(([key,label,ico])=>{const d=m[key],v=m50Percent(d?.valor),note=key==='agilidad'?(d.total?d.cumplidos+' de '+d.total+' primeros contactos medidos.':'Esperando contactos con horario registrado.'):key==='contacto'?d.cumplidos+' de '+d.total+' consultas con contacto registrado.':d.cumplidos+' de '+d.total+' consultas contactadas con búsqueda completa.';return '<article class="m50-card"><div class="m50-ring" role="progressbar" aria-label="'+label+'" '+(v===null?'aria-valuetext="Sin datos suficientes"':'aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+v+'"')+'><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="m50-track" cx="60" cy="60" r="50"/><circle class="m50-fill" pathLength="100" cx="60" cy="60" r="50" style="--m50-offset:'+(v===null?100:100-v)+'"/></svg><div class="m50-ring-label">'+icon(ico)+'<strong>'+(v===null?'—':v+'<small>%</small>')+'</strong></div></div><h3>'+label+'</h3><p>'+note+'</p><span class="m50-positive">'+(v===null?'El próximo registro empieza a mostrar tu avance.':key==='perfiles'?(d.cumplidos?'Ya tenés '+d.cumplidos+' búsquedas listas para ofrecer alternativas.':'Completá una búsqueda para preparar mejores opciones.'):key==='contacto'?(m.porAtender?'Tenés '+m.porAtender+' oportunidades para continuar.':'Tu cartera reciente tiene contacto registrado.'):'Cada contacto a tiempo abre una oportunidad.')+'</span></article>';}).join('')+'</div><details class="m50-method"><summary>Cómo se calcula mi avance</summary><p>'+esc(m.criterio||'')+' Las búsquedas listas tienen zona, tipo de inmueble, dormitorios cuando corresponde, presupuesto máximo y forma de pago. Las consultas antiguas reactivadas quedan fuera de este período.</p></details></section>';
 }
-function h50When(a){return a.dia.split('-').reverse().join('/')+' · '+a.hora;}
-function h50Appointments(rows,emptyText){return rows.length?rows.map(a=>'<article class="h50-appointment"><div><b>'+esc(a.cliente)+'</b><p>'+esc(a.tipo)+' · '+esc(h50When(a))+'</p><p>'+esc(a.propiedad||a.estado)+'</p><small>'+esc(a.estado)+'</small></div><button type="button" class="text-link" data-client="'+esc(a.idConsulta)+'">Abrir ficha</button></article>').join(''):'<p class="h50-empty">'+emptyText+'</p>';}
+const HOME_AGENDA_FILTERS=[['vencidos','Vencidos'],['hoy','Hoy'],['proximos','Próximos']];
+const HOME_LIST_LIMIT=4;
+function h50Due(a){
+ return /^\d{4}-\d{2}-\d{2}$/.test(a.dia)?gcDue(a):NaN;
+}
+function h50AgendaGroups(){
+ const today=localToday(),now=Date.now();
+ const groups={vencidos:[],hoy:[],proximos:[]};
+ for(const a of GC.agenda){
+  const due=h50Due(a);
+  if(!a.id||!a.idConsulta||!gcOpen(a)||!Number.isFinite(due))continue;
+  groups[due<now?'vencidos':a.dia===today?'hoy':'proximos'].push(a);
+ }
+ for(const rows of Object.values(groups))rows.sort((a,b)=>gcDue(a)-gcDue(b));
+ return groups;
+}
+function h50Agenda(data){
+ const ready=GC.name===current&&GC.loaded;
+ const today=localToday(),now=Date.now();
+ const groups=ready?h50AgendaGroups():null;
+ // El resumen inicial sirve de respaldo mientras llega la agenda completa.
+ const initial=[...(data?.visitas||[]),...(data?.proximos||[])];
+ const fallback=[...new Map(initial.filter(a=>a.idConsulta&&gcOpen(a)&&h50Due(a)>=now)
+  .map(a=>[a.id||JSON.stringify([a.idConsulta,a.tipo,a.dia,a.hora]),a])).values()].sort((a,b)=>gcDue(a)-gcDue(b));
+ const provisional={vencidos:[],hoy:fallback.filter(a=>a.dia===today),proximos:fallback.filter(a=>a.dia>today)};
+ const source=groups||provisional;
+ const selected=H50.agendaFilter||HOME_AGENDA_FILTERS.find(([key])=>source[key].length)?.[0]||'hoy';
+ const rows=source[selected];
+ const emptyText={vencidos:'No tenés compromisos vencidos.',hoy:'No quedan compromisos para hoy.',proximos:'No hay compromisos agendados para los próximos días.'};
+ const filters=HOME_AGENDA_FILTERS.map(([key,label])=>
+  '<button type="button" class="home-filter" data-home-agenda="'+key+'" aria-pressed="'+(selected===key)+'">'+label+' <span>'+(groups?groups[key].length:'—')+'</span></button>').join('');
+ return '<section class="card home-queue" aria-labelledby="home-agenda-title"><div class="card-heading"><h2 id="home-agenda-title">Agenda prioritaria</h2>'+
+  '<button type="button" class="text-link" data-go="v-agenda">Ver agenda →</button></div>'+
+  '<div class="home-filters" role="group" aria-label="Cuándo está agendado el compromiso">'+filters+'</div>'+
+  (GC.error?'<p class="home-source-error" role="status">No se pudo actualizar la agenda. '+(ready?'Ves la última lectura.':'Solo se muestran los compromisos disponibles en el resumen.')+'</p>':'')+
+  '<div class="home-rows" aria-live="polite">'+(rows.length?rows.slice(0,HOME_LIST_LIMIT).map(a=>h50AppointmentRow(a,ready,selected)).join(''):
+    '<p class="h50-empty">'+(ready?emptyText[selected]:GC.error?'El resumen no alcanza para confirmar este filtro.':'Cargando agenda compartida…')+'</p>')+'</div>'+
+  (rows.length>HOME_LIST_LIMIT?'<p class="home-list-note">Mostrando '+HOME_LIST_LIMIT+' de '+rows.length+' compromisos.</p>':'')+'</section>';
+}
+function h50AppointmentRow(a,ready,filter){
+ const date=a.dia===localToday()?'Hoy, '+a.hora:a.dia.split('-').reverse().join('/')+' · '+a.hora;
+ return '<article class="home-row home-row-appointment"><div class="home-row-icon" aria-hidden="true">'+icon(a.tipo==='Visita'?'visits':'clock')+'</div>'+
+  '<div class="home-row-info"><strong>'+esc(a.cliente||'Cliente sin nombre')+'</strong>'+
+  '<p>'+esc(a.tipo+(a.propiedad?' · '+a.propiedad:''))+'</p>'+
+  '<small class="'+(filter==='vencidos'?'home-overdue':'')+'">'+esc(date+(a.estado?' · '+a.estado:''))+'</small>'+
+  (a.detalle?'<p>'+esc(a.detalle)+'</p>':'')+'</div>'+
+  '<div class="home-row-actions">'+(ready?'<button type="button" class="btn ghost" data-ag-resolve="'+esc(a.id)+'">Registrar resultado</button>'+
+   '<button type="button" class="text-link" data-ag-edit="'+esc(a.id)+'">Reprogramar</button>':'')+
+  '<button type="button" class="text-link" data-client="'+esc(a.idConsulta)+'">'+(ready?'Ficha':'Abrir ficha')+'</button></div></article>';
+}
+function h50NewLeads(data){
+ const rows=data?.contactos||[];
+ const total=Math.max(rows.length,Number(data?.nuevosRecientes)||0);
+ return '<section class="card home-queue" aria-labelledby="home-new-title"><div class="card-heading"><div><h2 id="home-new-title">Consultas nuevas'+(data?' <span class="home-count">'+total+'</span>':'')+'</h2>'+
+  '<p>Últimos 30 días</p></div><button type="button" class="text-link" data-go="v-leads">Ver clientes →</button></div>'+
+  '<div class="home-rows">'+(rows.length?rows.slice(0,HOME_LIST_LIMIT).map(l=>
+   '<article class="home-row"><div class="avatar" aria-hidden="true">'+esc(initials(l.nombre||'Cliente'))+'</div>'+
+   '<div class="home-row-info"><strong>'+esc(l.nombre||'Cliente sin nombre')+'</strong><p>'+esc(l.propiedad||'Inmueble por definir')+'</p>'+
+   (l.fecha?'<small>'+esc(l.fecha.split('-').reverse().join('/'))+'</small>':'')+'</div>'+
+   '<button type="button" class="btn" data-client="'+esc(l.id)+'">Atender</button></article>').join(''):
+   '<p class="h50-empty">'+(data?'No hay consultas nuevas por atender.':H50.error?'No se pudieron leer las consultas nuevas.':'Cargando consultas nuevas…')+'</p>')+'</div>'+
+  (total>Math.min(rows.length,HOME_LIST_LIMIT)?'<p class="home-list-note">Mostrando '+Math.min(rows.length,HOME_LIST_LIMIT)+' de '+total+' consultas.</p>':'')+'</section>';
+}
+function h50Profiles(){
+ const rows=RP.owner===current?rpDueRows():[];
+ const hidden=rows.length>0&&RP.closed===rpFingerprint();
+ const visible=H50.allProfiles?rows:rows.slice(0,HOME_LIST_LIMIT);
+ return '<section class="card home-profiles'+(rows.length&&!hidden?' home-profiles-due':'')+'" aria-labelledby="home-profiles-title">'+
+  '<div class="card-heading"><h2 id="home-profiles-title">Perfiles por completar'+(RP.loaded?' <span class="home-count">'+rows.length+'</span>':'')+'</h2>'+
+  (rows.length?'<button type="button" class="text-link" id="'+(hidden?'home-show-profiles':'rp-close')+'">'+(hidden?'Mostrar avisos':'Ocultar avisos')+'</button>':'')+'</div>'+
+  (RP.error?'<p class="home-source-error" role="status">'+esc(RP.error)+(RP.loaded?' Se muestra la última lectura.':'')+'</p>':'')+
+  (hidden?'<p class="h50-empty">Avisos ocultos durante esta sesión.</p>':rows.length?'<div class="home-profile-rows">'+visible.map(r=>rpRow(r,true)).join('')+'</div>':
+   '<p class="h50-empty">'+(RP.loaded?'No hay recordatorios activos.':RP.error?'No se pudieron leer los recordatorios.':'Cargando recordatorios…')+'</p>')+
+  (!hidden&&rows.length>HOME_LIST_LIMIT?'<button type="button" class="text-link home-profile-more" id="home-all-profiles" aria-expanded="'+H50.allProfiles+'">'+(H50.allProfiles?'Mostrar menos':'Ver '+(rows.length-HOME_LIST_LIMIT)+' avisos más')+'</button>':'')+'</section>';
+}
 function h50Render(){
  const el=$('#home-content');if(!el)return;
- const d=H50.owner===current?H50.data:null,loading=H50.loading;
- el.innerHTML='<div class="home-heading"><div><div class="work-date">'+esc(todayLabel())+'</div><h1>Tu jornada, '+esc(current||'asesor')+'.</h1><p>Lo nuevo primero. El resto de tu cartera sigue en Clientes y en el tablero.</p></div><button type="button" class="btn ghost" id="home-refresh" '+(loading?'disabled':'')+'>'+(loading?'Actualizando…':'Actualizar')+'</button></div>'+
-  (H50.error?'<div class="home-error" role="status">'+esc(H50.error)+(d?' Se conserva la última lectura.':'')+' <button class="text-link" id="home-retry">Reintentar</button></div>':'')+
-  (d?m50HTML(d.metricas):'<div class="card h50-loading" role="status">Preparando tu jornada…</div>')+
-  '<div class="h50-columns"><section class="card h50-new"><div class="card-heading"><div><h2>Consultas nuevas</h2><p>Últimos 30 días · hasta 3 consultas</p></div><button class="text-link" data-go="v-leads">Ver clientes →</button></div>'+
-  (!d?'<p class="h50-empty">Cargando consultas nuevas…</p>':d.contactos.length?d.contactos.slice(0,3).map(l=>'<article class="h50-contact"><div class="avatar">'+esc(initials(l.nombre))+'</div><div><b>'+esc(l.nombre)+'</b><p>'+esc(l.propiedad||'Inmueble por definir')+'</p><small>Nuevo · '+esc(l.fecha.split('-').reverse().join('/'))+'</small></div><button type="button" class="btn ghost" data-client="'+esc(l.id)+'">Atender</button></article>').join(''):'<p class="h50-empty">No hay consultas nuevas de los últimos 30 días por atender.</p>')+
-  '<div class="h50-footer">'+(d&&d.nuevosRecientes>3?'Mostrando 3 de '+d.nuevosRecientes+' consultas nuevas.':'Las consultas anteriores y “No respondió” siguen disponibles en Clientes.')+'</div></section>'+
-  '<section class="card"><div class="card-heading"><div><h2>Próximas visitas</h2><p>Agenda compartida</p></div><button class="text-link" data-go="v-agenda">Ver agenda →</button></div>'+(d?h50Appointments(d.visitas,'Todavía no hay visitas futuras registradas. Podés coordinarlas desde la ficha del cliente.'):'<p class="h50-empty">Cargando próximas visitas…</p>')+'</section></div>'+
-  (d&&d.proximos.length?'<section class="card"><div class="card-heading"><h2>Próximos compromisos</h2><button class="text-link" data-go="v-agenda">Ver agenda →</button></div>'+h50Appointments(d.proximos,'')+'</section>':'')+
-  '<div class="h50-bottom"><button type="button" class="btn" data-go="v-perfil">Abrir tablero comercial</button><span class="local-note">'+(d?'Última lectura: '+new Intl.DateTimeFormat('es-AR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(d.fechaLectura)):'Tus datos se muestran al confirmar la lectura del CRM.')+'</span></div>';
+ const d=H50.owner===current?H50.data:null,loading=H50.loading||!!GC.loading||RP.loading;
+ const focused=el.contains(document.activeElement)?document.activeElement:null;
+ const focusAttributes=['id','data-home-agenda','data-rp-id','data-rp-action','data-rp-open','data-ag-resolve','data-ag-edit','data-client','data-go','data-dv54-day'];
+ el.innerHTML='<div class="home-heading"><div><div class="work-date">'+esc(todayLabel())+'</div><h1 id="home-title" tabindex="-1">Tu jornada, '+esc(current||'asesor')+'.</h1></div>'+
+  '<button type="button" class="btn ghost" id="home-refresh" aria-disabled="'+loading+'">'+(loading?'Actualizando…':'Actualizar')+'</button></div>'+
+  (H50.error?'<div class="home-error" role="status">'+esc(H50.error)+(d?' Se conserva la última lectura de las consultas.':'')+'</div>':'')+
+  '<div class="home-work-grid">'+h50Agenda(d)+h50NewLeads(d)+'</div>'+eq55HomeHTML()+dv54Home()+h50Profiles()+
+  (d?m50HTML(d.metricas):'')+
+  '<div class="h50-bottom"><button type="button" class="btn" data-go="v-perfil">Abrir tablero comercial</button>'+
+  (d&&Number.isFinite(Date.parse(d.fechaLectura))?'<span class="local-note">Consultas actualizadas a las '+new Intl.DateTimeFormat('es-AR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(d.fechaLectura))+'</span>':'')+'</div>';
+ if(focused?.matches('button')){
+  const keys=focusAttributes.filter(key=>focused.hasAttribute(key));
+  const replacement=keys.length&&[...el.querySelectorAll('button:not(:disabled)')].find(button=>keys.every(key=>button.getAttribute(key)===focused.getAttribute(key)));
+  const alternate=focused.id==='rp-close'?'#home-show-profiles':focused.id==='home-show-profiles'?'#rp-close':'#home-title';
+  (replacement||el.querySelector(alternate)||el.querySelector('#home-title')).focus({preventScroll:true});
+ }
 }
+async function h50Refresh(force=false){
+ if(!current)return;
+ const agendaNeedsRefresh=force||Date.now()-GC.agendaReadAt>=120000;
+ const init=h50Load(force);
+ const agenda=GC.loading||(!GC.loaded||agendaNeedsRefresh?gcLoadAgenda(agendaNeedsRefresh):null);
+ const profiles=RP.loading?null:rpLoad(force);
+ h50Render();
+ await Promise.all([init,agenda,profiles,dv54HomeLoad(force),eq55HomeLoad(force)]);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#home-refresh,[data-home-agenda],#home-show-profiles,#home-all-profiles');
+ if(!b||activeNav!=='v-inicio'||!current)return;
+ if(b.id==='home-refresh'){
+  if(b.getAttribute('aria-disabled')!=='true')h50Refresh(true);
+  return;
+ }
+ if(b.dataset.homeAgenda)H50.agendaFilter=b.dataset.homeAgenda;
+ if(b.id==='home-all-profiles')H50.allProfiles=!H50.allProfiles;
+ if(b.id==='home-show-profiles'){
+  RP.closed='';
+  try{sessionStorage.removeItem(rpClosedKey());}catch(_){}
+ }
+ h50Render();
+});
 async function h50Load(force=false){
- if(!current)return;if(H50.owner!==current)h50Reset();if(H50.loading)return;
+ if(!current)return;if(H50.owner!==current)h50Reset();if(H50.loading&&!force)return;
  if(!force&&H50.data&&Date.now()-H50.readAt<60000){h50Render();return;}
  const who=current,epoch=++H50.epoch;H50.loading=true;H50.error='';h50Render();
  try{const d=await crmGet('inicioComercial',{});if(who!==current||epoch!==H50.epoch)return;if(d.version!=='50.0'||!Array.isArray(d.contactos)||!d.metricas)throw Error('Actualizá Apps Script con la versión de inicio ágil.');H50.data=d;H50.readAt=Date.now();}
@@ -2085,14 +2291,14 @@ function gc50Apply(request,status,who,epoch){
  if(status.estado==='error'){const e=Error(status.resultado?.error||'La acción necesita revisión.');e.guardadoRevisar=true;throw e;}
  const result=status.resultado,l=leadFromId(request.idConsulta);if(l&&result.estadoCliente)l.estado=result.estadoCliente;
  if(ds46EsDesconexion(result.estadoCliente)){ds46Retirar(request.idConsulta);if(activeNav==='v-cliente'&&!GC.client)go('v-leads');}
- clearTurboCache();td49Invalidate();H50.readAt=0;gcMsg('Guardado confirmado en el CRM.');return result;
+ clearTurboCache();td49Invalidate();H50.readAt=0;RP.readAt=0;gcMsg('Guardado confirmado en el CRM.');return result;
 }
 async function gc50Check(force=false){
  if(!GC.pending||!current||GC50.checking||GC.busy||document.hidden||navigator.onLine===false)return;
  if(GC50.owner!==current)gc50Reset();
  const request=GC.pending,who=current,epoch=GC.epoch,checkEpoch=GC50.epoch;GC50.checking=true;GC50.error='';gcPendingNotice();
  try{const status=await crmGet('estadoGestion',{requestId:request.requestId});if(who!==current||epoch!==GC.epoch||checkEpoch!==GC50.epoch)return;
-  GC50.status=status;const result=gc50Apply(request,status,who,epoch);if(result){gcToast('La acción pendiente ya estaba guardada. Confirmación recuperada.');if(activeNav==='v-inicio')h50Load(true);}
+  GC50.status=status;const result=gc50Apply(request,status,who,epoch);if(result){gcToast('La acción pendiente ya estaba guardada. Confirmación recuperada.');await gcAfterSave();}
   else if(status.existe===true&&GC50.tries++<2){clearTimeout(GC50.timer);GC50.timer=setTimeout(()=>gc50Check(),GC50.tries===1?2500:6000);}
  }catch(e){if(who===current&&epoch===GC.epoch&&checkEpoch===GC50.epoch)GC50.error=e.message;}
  finally{if(who===current&&epoch===GC.epoch&&checkEpoch===GC50.epoch){GC50.checking=false;gcPendingNotice();}}
@@ -2130,8 +2336,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#gc50-check,#gc5
  if(b.id==='gc50-check')gc50Check(true);if(b.id==='gc50-retry')gc50Resume();if(b.id==='gc50-details')gc50Details();
  if(b.id==='gc50-ack'&&GC50.issue){try{const key=gc50ArchiveKey(current),rows=JSON.parse(localStorage.getItem(key)||'[]');rows.forEach(x=>{if(x.request?.requestId===GC50.issue.request.requestId)x.revisada=true;});localStorage.setItem(key,JSON.stringify(rows));GC50.issue=null;GC50.error='';gcPendingNotice();}catch(_){GC50.error='No pudimos conservar la revisión del aviso en este dispositivo.';gcPendingNotice();}}
 });
-window.addEventListener('online',()=>{gc50Check();if(current&&activeNav==='v-inicio')h50Load();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&current){gc50Check();if(activeNav==='v-inicio')h50Load();}});
+window.addEventListener('online',()=>{gc50Check();if(current&&activeNav==='v-inicio')h50Refresh();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&current){gc50Check();if(activeNav==='v-inicio')h50Refresh();}});
 
 function renderHomeContent(){h50Render();}
 async function gcResume(){return gc50Check(true);}
@@ -2202,7 +2408,7 @@ function rpReset(){
   rpRender();
 }
 function rpDueRows(){return RP.rows.filter(r=>r.estadoAviso==='pendiente');}
-function rpFingerprint(){return JSON.stringify(rpDueRows().map(r=>[r.id,r.firma]));}
+function rpFingerprint(){return JSON.stringify(rpDueRows().map(r=>[r.id,r.firma]).sort((a,b)=>a[0].localeCompare(b[0])));}
 async function rpLoad(force){
   if(!current)return;
   if(RP.owner!==current)rpReset();
@@ -2226,7 +2432,7 @@ function rpRow(r,compact){
   return '<article class="rp-item"><div><b>'+esc(r.nombre)+' <small>'+esc(r.id)+'</small></b><p>Falta completar: '+esc(r.faltantes.join(', '))+'.</p>'+(!compact?'<p class="rp-property">'+esc(r.propiedad||'Consulta sin inmueble definido')+'</p>':'')+(when?'<p class="rp-property">'+esc(when)+'</p>':'')+'</div><div class="rp-actions"><button class="btn" type="button" data-rp-open="'+esc(r.id)+'" '+(busy?'disabled':'')+'>Completar perfil</button>'+
     (r.estadoAviso==='pendiente'?'<button class="btn ghost" type="button" data-rp-action="posponer" data-rp-id="'+esc(r.id)+'" '+(busy?'disabled':'')+'>Más tarde · 1 h</button><button class="text-link" type="button" data-rp-action="omitir" data-rp-id="'+esc(r.id)+'" '+(busy?'disabled':'')+'>Omitir</button>':'<button class="btn ghost" type="button" data-rp-action="restaurar" data-rp-id="'+esc(r.id)+'" '+(busy?'disabled':'')+'>Volver a recordar</button>')+(saving?'<span role="status">Guardando…</span>':'')+'</div></article>';
 }
-function rpRender(){td49Summary();}
+function rpRender(){td49Summary();if(activeNav==='v-inicio')h50Render();}
 
 async function rpAction(id,action){
   const item=RP.rows.find(r=>r.id===id);if(!item||RP.busy||RP.owner!==current)return;
@@ -2234,7 +2440,7 @@ async function rpAction(id,action){
   try{
     await gcSubmit({tipo:'recordatorioPerfil',idConsulta:id,accionRecordatorio:action,firma:item.firma});
     if(who!==current)return;
-    td49Invalidate();await td49Load(true);
+    td49Invalidate();await rpLoad(true);if(activeNav==='v-perfil')await td49Load(true);
     gcToast(action==='posponer'?'Te lo recordaremos en una hora.':action==='omitir'?'Aviso omitido. Podés recuperarlo desde Perfil de cliente.':'Recordatorio restaurado.');
   }catch(e){if(who===current){RP.error=e.message;gcToast(e.message);}}
   finally{if(who===current){RP.busy='';rpRender();gcPendingNotice();}}
@@ -2251,12 +2457,12 @@ document.addEventListener('click',e=>{
   if(t.id==='rp-all'){go('v-perfil');$('#rp-tasks')?.scrollIntoView({block:'start',behavior:'smooth'});}
   if(t.id==='rp-refresh')rpLoad(true);
 });
-window.addEventListener('focus',()=>{if(!current)return;if(activeNav==='v-perfil')td49Load(false);if(activeNav==='v-inicio')h50Load();gc50Check();});
+window.addEventListener('focus',()=>{if(!current)return;if(activeNav==='v-perfil')td49Load(false);if(activeNav==='v-inicio')h50Refresh();gc50Check();});
 
 
 /* Trabajo comercial: cliente → actividad → agenda → resultado → próximo paso. */
-let GC={name:'',epoch:0,agenda:[],anteriores:[],loaded:false,loading:null,error:'',client:null,detail:null,detailEpoch:0,busy:false,pending:null,selected:'',edit:null,resolve:null,legacy:null};
-function gcReset(name){GC.epoch++;GC.detailEpoch++;Object.assign(GC,{name:name||'',agenda:[],anteriores:[],loaded:false,loading:null,error:'',client:null,detail:null,busy:false,pending:null,selected:'',edit:null,resolve:null,legacy:null});}
+let GC={name:'',epoch:0,agendaEpoch:0,agendaReadAt:0,agenda:[],anteriores:[],loaded:false,loading:null,error:'',client:null,detail:null,detailEpoch:0,busy:false,pending:null,selected:'',edit:null,resolve:null,legacy:null};
+function gcReset(name){GC.epoch++;GC.agendaEpoch++;GC.detailEpoch++;Object.assign(GC,{name:name||'',agendaReadAt:0,agenda:[],anteriores:[],loaded:false,loading:null,error:'',client:null,detail:null,busy:false,pending:null,selected:'',edit:null,resolve:null,legacy:null});}
 function gcUid(){return 'gc_'+(globalThis.crypto&&crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):Date.now().toString(36)+Math.random().toString(36).slice(2));}
 function gcDue(a){return new Date(a.dia+'T'+a.hora+':00-03:00').getTime();}
 function gcOpen(a){return !['Realizada','Cancelada'].includes(a.estado);}
@@ -2268,11 +2474,11 @@ async function gcLoadAgenda(force){
   if(GC.name!==current)gcReset(current);
   if(GC.loading&&!force)return GC.loading;
   if(GC.loaded&&!force){gcRefresh();return;}
-  const who=current,epoch=++GC.epoch;
+  const who=current,epoch=++GC.agendaEpoch;
   const promise=(async()=>{
-    try{const d=await crmGet('agendaComercial',{asesor:who});if(epoch!==GC.epoch||who!==current)return;if(!Array.isArray(d.agenda))throw new Error('Actualizá el código del CRM para habilitar la agenda compartida.');GC.agenda=d.agenda;GC.anteriores=Array.isArray(d.anteriores)?d.anteriores:[];GC.loaded=true;GC.error='';}
-    catch(e){if(epoch===GC.epoch&&who===current)GC.error=e.message;}
-    finally{if(epoch===GC.epoch&&who===current){GC.loading=null;gcRefresh();}}
+    try{const d=await crmGet('agendaComercial',{asesor:who});if(epoch!==GC.agendaEpoch||who!==current)return;if(!Array.isArray(d.agenda))throw new Error('Actualizá el código del CRM para habilitar la agenda compartida.');GC.agenda=d.agenda;GC.anteriores=Array.isArray(d.anteriores)?d.anteriores:[];GC.loaded=true;GC.agendaReadAt=Date.now();GC.error='';}
+    catch(e){if(epoch===GC.agendaEpoch&&who===current)GC.error=e.message;}
+    finally{if(epoch===GC.agendaEpoch&&who===current){GC.loading=null;gcRefresh();}}
   })();GC.loading=promise;return promise;
 }
 function gcRefresh(){
@@ -2474,7 +2680,7 @@ function spEdit(p){SP.selected=p;gcDialog('<div class="gc-title"><h3>'+(SP.admin
 function spResolve(id,reject){const p=SP.propuestas.find(x=>x.id===id);if(!p)return;gcDialog('<div class="gc-title"><h3>'+(reject?'Rechazar propuesta':'Confirmar propuesta')+'</h3><button type="button" class="btn ghost" data-gc-close>Cerrar</button></div><p><b>'+esc(p.propiedad)+'</b> · '+esc(p.unidad)+'</p><p>'+esc(p.anterior)+' → <b>'+esc(p.estado)+'</b></p><p>'+esc(p.solicitante)+' · '+esc(p.fuente)+'</p><p>'+esc(p.motivo)+'</p><p class="rx-note">ID KiteProp propuesto: '+esc(p.kitepropId||'Sin vínculo nuevo')+'</p>'+(p.enlace?'<p class="rx-note">Respaldo: '+esc(p.enlace)+'</p>':'')+'<form id="sp-resolve-form" data-id="'+esc(id)+'" data-resolucion="'+(reject?'rechazar':'aprobar')+'"><label>Comentario de resolución<textarea name="comentario" rows="2" '+(reject?'required':'')+' maxlength="2000"></textarea></label>'+(!reject?'<label class="gc-check"><input name="confirmado" type="checkbox" required> Verifiqué la información y autorizo actualizar el estado.</label>':'')+'<div class="gc-status rx-form-status" role="status"></div><button class="btn" type="submit">'+(reject?'Confirmar rechazo':'Aprobar y actualizar stock')+'</button></form>');}
 async function spHistory(p){const who=current,epoch=SP.epoch;gcDialog('<h3>Historial de '+esc(p.dir)+'</h3><p>Cargando…</p><button class="btn ghost" data-gc-close>Cerrar</button>');try{const d=await crmGet('historialPropiedad',{asesor:who,clave:p.clave});if(who!==current||epoch!==SP.epoch||!$('#gc-dialog').open)return;$('#gc-dialog-body').innerHTML='<div class="gc-title"><h3>Historial de estado</h3><button class="btn ghost" data-gc-close>Cerrar</button></div><p><b>'+esc(p.dir)+'</b> · '+esc(p.unidad)+'</p>'+d.historial.map(h=>'<div class="sp-request"><b>'+esc(h.anterior)+' → '+esc(h.estado)+'</b><p>'+esc(h.fecha)+' · '+esc(h.responsable)+' · '+esc(h.fuente)+'</p><p>'+esc(h.motivo)+'</p><small>'+esc(h.resultado)+' '+esc(h.detalle)+'</small></div>').join('')+(!d.historial.length?'<p class="rx-note">Todavía no hay cambios de estado registrados desde esta función.</p>':'');}catch(e){if(who===current&&epoch===SP.epoch&&$('#gc-dialog').open)$('#gc-dialog-body').innerHTML='<p class="home-error">'+esc(e.message)+'</p><button class="btn ghost" data-gc-close>Cerrar</button>';}}
 function spInvalidate(){STOCK=null;RX.admin=null;}
-async function gcAfterSave(){const who=current;await gcAfterSaveBaseV29();if(who!==current)return;spInvalidate();BC.loaded=false;td49Invalidate();H50.readAt=0;if(activeNav==='v-perfil')await td49Load(true);if(activeNav==='v-inicio')await h50Load(true);if(activeNav==='p-estados')await spLoad();}
+async function gcAfterSave(){const who=current;await gcAfterSaveBaseV29();if(who!==current)return;spInvalidate();BC.loaded=false;td49Invalidate();H50.readAt=0;if(activeNav==='v-perfil')await td49Load(true);if(activeNav==='v-inicio')await Promise.all([h50Load(true),rpLoad(true)]);if(activeNav==='p-estados')await spLoad();}
 async function rxMessage(id){const a=RX.asignadas.find(x=>x.id===id)||GC.detail?.reactivacion,who=current;if(a?.id===id&&a.propiedadId){try{const d=await crmGet('estadoAlternativa',{asesor:who,id:a.propiedadId,direccion:a.propiedad});if(who!==current)return;if(!d.disponible)return gcToast('La alternativa figura '+d.estado+'. Revisá el stock antes de ofrecerla.');}catch(e){return gcToast('No pudimos verificar la alternativa. Actualizá el stock antes de ofrecerla.');}}return rxMessageBaseV29(id);}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sp-refresh')spLoad();if(b.id==='sp-open-pending')$('#sp-pending')?.scrollIntoView({behavior:'smooth'});if(b.id==='sp-next'||b.id==='sp-prev'){SP.page+=b.id==='sp-next'?1:-1;spRender();}if(b.dataset.spEdit!==undefined)spEdit(SP.rows[Number(b.dataset.spEdit)]);if(b.dataset.spHistory!==undefined)spHistory(SP.rows[Number(b.dataset.spHistory)]);if(b.dataset.spApprove)spResolve(b.dataset.spApprove,false);if(b.dataset.spReject)spResolve(b.dataset.spReject,true);});
 document.addEventListener('input',e=>{if(e.target.id==='sp-search'){const pos=e.target.selectionStart;SP.q=e.target.value;SP.page=1;spRender();$('#sp-search').focus();$('#sp-search').setSelectionRange(pos,pos);}});
@@ -2574,8 +2780,12 @@ async function rxMessageBaseV28(id){
 }
 function defaultWhatsappMessageBaseV28(ctx,modelo){
   if(modelo!=='Reactivar consulta')return defaultWhatsappMessageBaseV27(ctx,modelo);
-  const first=(ctx.nombre||'').split(/\s+/)[0],old=ctx.reactivation?.original||'una propiedad';
-  const message='Hola '+first+', ¿cómo estás? Soy '+(current||ctx.vendedor)+', de Lurati Consultora Inmobiliaria.\n\nTiempo atrás nos consultaste por '+old+'. Estoy retomando esa búsqueda porque tenemos una alternativa en '+ctx.propiedad+' que podría servirte para comparar.\n\n¿Seguís buscando una propiedad o ya lo resolviste? Si seguís, contame si mantenés la misma zona y presupuesto para acercarte una opción que encaje.';
+  const old=wmsgPropertyName(ctx.reactivation?.original);
+  const prop=wmsgPropertyName(ctx.propiedad);
+  const history=old?'Hace un tiempo nos consultaste por '+old+'. ':'';
+  const option=prop?'Tengo '+prop+' como opción para comparar. ':'';
+  const message=wmsgIntroduction(ctx)+'\n\n'+history+option+
+    '¿Seguís buscando en la misma zona o cambió algo desde entonces? Con eso puedo revisar qué opciones tienen sentido para vos hoy.';
   return withPropertyLink(message,ctx.link);
 }
 function rxAssignmentReviewBaseV28(id){
@@ -2718,7 +2928,7 @@ function startApp(name){
   rpReset();
   td49Reset();
   h50Reset();gc50Reset();
-  dirReset();
+  dirReset();eq55Reset();eq55State.pending=eq55Pending();
   try{const raw=localStorage.getItem(gcRequestKey(name));if(raw)GC.pending=JSON.parse(raw);}catch(_){}
   gcPendingNotice();
   if(activeNav==="v-control"&&!esSupervisor())activeNav="v-leads";
@@ -2961,15 +3171,15 @@ window.addEventListener('online',()=>{wa42Start();wa42Retry();});
 
 
 /* v45 · Dueños vende. El servidor valida el permiso; aquí no se incluyen los contactos. */
-const DV45={actor:'',epoch:0,listEpoch:0,detailEpoch:0,view:'pendientes',page:1,search:'',city:'',status:'',rows:[],detail:null,queue:[],busy:false,timer:0,waLink:null,controllers:new Set()};
-const DV45_MODELS=['Primer contacto','Seguimiento','Proponer tasación','Pedir datos'];
+const DV45={actor:'',epoch:0,listEpoch:0,detailEpoch:0,view:'pendientes',page:1,search:'',city:'',status:'',rows:[],detail:null,queue:[],busy:false,timer:0,waLink:null,controllers:new Set(),home:{}};
+const DV45_MODELS=['Primer contacto','Primer contacto breve','Primer contacto con comparables','Seguimiento','Proponer tasación','Pedir datos'];
 function dv45Norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
 function dv45Can(){const s=pin33Snapshot();return !!s&&s.nombre===current&&['stefano','belen lopez'].includes(dv45Norm(s.nombre));}
 function dv45Key(kind){return 'lurati_duenos_v45_'+kind+'_'+DV45.actor;}
 function dv45ReadLocal(kind,fallback){try{return JSON.parse(localStorage.getItem(dv45Key(kind))||'null')||fallback;}catch(_){return fallback;}}
 function dv45WriteLocal(kind,value){try{localStorage.setItem(dv45Key(kind),JSON.stringify(value));return true;}catch(_){return false;}}
 function dv45Reset(){
- DV45.epoch++;DV45.listEpoch++;DV45.detailEpoch++;DV45.actor='';DV45.rows=[];DV45.detail=null;DV45.queue=[];DV45.busy=false;DV45.waLink=null;
+ DV45.epoch++;DV45.listEpoch++;DV45.detailEpoch++;DV45.actor='';DV45.rows=[];DV45.detail=null;DV45.queue=[];DV45.busy=false;DV45.waLink=null;DV45.home={};
  clearTimeout(DV45.timer);DV45.controllers.forEach(c=>c.abort());DV45.controllers.clear();
 }
 function dv45Start(){
@@ -2984,16 +3194,19 @@ function dv45Message(p,model){
  if(name)name=name.split(/\s+/)[0];
  const who=String(current||'').split(/\s+/)[0],hello='Hola'+(name?' '+name:'')+', ¿cómo estás? Soy '+who+', de Lurati Consultora Inmobiliaria.';
  const where=[p.address,p.city].filter(Boolean).join(', ');
+ const anuncio=where?' de '+where:' de tu propiedad';
+ if(model==='Primer contacto breve')return hello+' Vi el aviso'+anuncio+'. ¿Sigue en venta? Si estás evaluando trabajar con una inmobiliaria, ¿te puedo contar cómo la trabajaríamos?';
+ if(model==='Primer contacto con comparables')return hello+'\n\nVi tu aviso'+anuncio+'. Antes de definir si conviene ajustar el precio o cambiar cómo se presenta la propiedad, sirve ver qué otras opciones está comparando hoy un comprador en la zona. Si sigue en venta, ¿te gustaría que hagamos esa revisión juntos?';
  if(model==='Seguimiento')return hello+'\n\nRetomo nuestro contacto por la venta de tu propiedad. Quería saber cómo venís y si podemos ayudarte a definir el próximo paso. ¿Seguís buscando vender o ya avanzaste?';
  if(model==='Proponer tasación')return hello+'\n\nPodemos coordinar una visita a tu propiedad, revisar su valor y conversar sobre una estrategia de venta. ¿Qué día te resultaría cómodo recibirnos?';
  if(model==='Pedir datos')return hello+'\n\nPara orientarte con la venta, contame qué valor tenés en mente, si el inmueble está ocupado y en qué plazo te gustaría vender. Con eso podemos proponerte un próximo paso concreto.';
- return hello+'\n\nVi tu publicación'+(where?' de '+where:'')+'. Podemos ayudarte a evaluar el precio y organizar la venta. ¿Sigue disponible y te sirve que conversemos unos minutos para ver cómo acompañarte?';
+ return hello+'\n\nVi tu publicación'+anuncio+'. Quería saber cómo vienen las consultas y si ya pudiste coordinar visitas. Si todavía está en venta, ¿te parece que hablemos cinco minutos y vemos si desde Lurati podemos ayudarte?';
 }
 function dv45Money(p){const value=Number(p.price);return p.price!==''&&p.price!=null&&Number.isFinite(value)?(p.currency||'')+' '+value.toLocaleString('es-AR'):'Precio a consultar';}
 function dv45Panel(){
  if(!dv45Can())return '<p>Este espacio está habilitado sólo para Stefano y Belén.</p>';
  return '<div class="eyebrow">Captación · Stefano y Belén</div><h3>Dueños vende</h3><p class="sub">Elegí un propietario, prepará un mensaje y dejá el próximo paso. Ambos perfiles ven la misma gestión.</p><p class="dv45-help" id="dv45-source">Cargando el relevamiento…</p>'+
-  '<div class="dv45-tabs">'+[['pendientes','Para contactar'],['seguimientos','Seguimientos'],['todos','Todos'],['revisar','Revisar avisos']].map(([id,t])=>'<button type="button" data-dv45-view="'+id+'" class="'+(DV45.view===id?'active':'')+'">'+t+'</button>').join('')+'</div>'+
+  '<div class="dv45-tabs">'+([...(dv54Can()?[['hoy','Mis contactos de hoy']]:[]),['pendientes','Para contactar'],['seguimientos','Seguimientos'],['todos','Todos'],['revisar','Revisar avisos']]).map(([id,t])=>'<button type="button" data-dv45-view="'+id+'" class="'+(DV45.view===id?'active':'')+'">'+t+'</button>').join('')+'</div>'+
   '<form id="dv45-search" class="dv45-toolbar"><input name="buscar" aria-label="Buscar dueño o propiedad" placeholder="Dirección, propietario, teléfono…" value="'+esc(DV45.search)+'"><select name="localidad" aria-label="Localidad"><option value="">Todas las localidades</option></select><select name="estado" aria-label="Estado de captación"><option value="">Todos los estados</option></select><button class="btn" type="submit">Buscar</button><button class="btn ghost" type="button" id="dv45-refresh">Actualizar</button></form>'+
   '<div id="dv45-queue" class="dv45-queue"></div><div id="dv45-status" class="dv45-state" role="status"></div><div class="dv45-layout"><div><div id="dv45-list"></div><div id="dv45-pages" class="dv45-pagination"></div></div><div id="dv45-detail" class="card dv45-detail"><p class="dv45-help">Elegí una ficha para ver sus datos, mensajes y seguimiento.</p></div></div>';
 }
@@ -3016,12 +3229,13 @@ async function dv45Load(){
  try{
   const d=await dv45Get('duenosVende',{vista:DV45.view,buscar:DV45.search,localidad:DV45.city,estado:DV45.status,pagina:DV45.page});
   if(epoch!==DV45.epoch||list!==DV45.listEpoch||!dv45Can()||activeNav!=='c-duenos')return;
+  if(DV45.view==='hoy'&&!d.bandejaDia){dv45Notice('La bandeja de hoy requiere actualizar Apps Script. Podés usar Para contactar y Seguimientos.',true);return;}
   DV45.rows=d.registros;DV45.page=d.pagina;
   $('#dv45-source').textContent='Relevamiento: '+d.corte+'. '+d.conteos.todos+' fichas conservadas · '+d.conteos.pendientes+' listas para contactar · '+d.conteos.vencidos+' seguimientos para hoy o vencidos. La vigencia comercial se confirma con el propietario.';
   for(const [name,values,selected]of [['localidad',d.localidades,DV45.city],['estado',d.estados,DV45.status]]){
    const select=$('#dv45-search').elements[name];select.innerHTML='<option value="">'+(name==='localidad'?'Todas las localidades':'Todos los estados')+'</option>'+values.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');select.value=selected;
   }
-  $('#dv45-list').innerHTML=d.registros.map(p=>'<button type="button" class="dv45-record '+(DV45.detail?.id===p.id?'active':'')+'" data-dv45-id="'+esc(p.id)+'"><strong>'+esc(p.address||p.id)+'</strong><small>'+esc(p.type||'Inmueble')+' · '+esc(p.city||'')+'</small><div class="dv45-price">'+esc(dv45Money(p))+'</div><span class="dv45-tag">'+esc(p.estado)+'</span>'+(p.bloqueo?'<span class="dv45-tag warn">Revisar contacto</span>':'')+'<small>'+esc(p.contact||'Nombre sin publicar')+(p.proximaFecha?' · Próximo paso: '+esc(p.proximaFecha):'')+'</small></button>').join('')||empty('No hay fichas con estos filtros. Podés revisar Todos o cambiar la búsqueda.');
+  $('#dv45-list').innerHTML=d.registros.map(p=>'<button type="button" class="dv45-record '+(DV45.detail?.id===p.id?'active':'')+'" data-dv45-id="'+esc(p.id)+'"><strong>'+esc(p.address||p.id)+'</strong><small>'+esc(p.type||'Inmueble')+' · '+esc(p.city||'')+'</small><div class="dv45-price">'+esc(dv45Money(p))+'</div><span class="dv45-tag">'+esc(DV54_GROUPS[p.grupoDia]||p.estado)+'</span>'+(p.bloqueo?'<span class="dv45-tag warn">Revisar contacto</span>':'')+'<small>'+esc(p.contact||'Nombre sin publicar')+(p.proximaFecha?' · Próximo paso: '+esc(p.proximaFecha):'')+'</small></button>').join('')||empty('No hay fichas con estos filtros. Podés revisar Todos o cambiar la búsqueda.');
   $('#dv45-pages').innerHTML='<button class="btn ghost" data-dv45-page="'+(d.pagina-1)+'" '+(d.pagina<=1?'disabled':'')+'>Anterior</button><span>'+d.total+' resultados · '+d.pagina+' / '+d.paginas+'</span><button class="btn ghost" data-dv45-page="'+(d.pagina+1)+'" '+(d.pagina>=d.paginas?'disabled':'')+'>Siguiente</button>';
   dv45Notice('');
  }catch(e){if(epoch===DV45.epoch&&list===DV45.listEpoch&&activeNav==='c-duenos')dv45Notice(e.name==='AbortError'?'La conexión demoró. Reintentá con Actualizar; las gestiones pendientes se conservan.':e.message,true);}
@@ -3033,7 +3247,7 @@ function dv45CaptureDraft(){
  if(!dv45WriteLocal(dv45DraftKey(DV45.detail.id),values))dv45Notice('No se pudo conservar el borrador en este dispositivo. Mantené esta pestaña abierta hasta guardar en el CRM.',true);
 }
 function dv45Pending(id){return DV45.queue.some(x=>!x.failed&&x.request.id===id);}
-function dv45FormLock(){const f=$('#dv45-form');if(!DV45.detail)return;const pending=dv45Pending(DV45.detail.id);if(f)for(const el of f.elements)el.disabled=pending;const wa=$('#dv45-wa'),sent=$('#dv45-sent');if(wa)wa.disabled=pending||!!DV45.detail.bloqueo;if(sent)sent.disabled=pending||!DV45.detail.puedePreparar;}
+function dv45FormLock(){if(!DV45.detail)return;const pending=dv45Pending(DV45.detail.id);for(const f of [$('#dv45-form'),$('#dv54-confirm')])if(f)for(const el of f.elements)el.disabled=pending;const wa=$('#dv45-wa'),sent=$('#dv45-sent');if(wa)wa.disabled=pending||!!DV45.detail.bloqueo;if(sent)sent.disabled=pending||!DV45.detail.puedePreparar;}
 function dv45LinkNotice(){const p=DV45.detail,link=DV45.waLink,el=$('#dv45-detail-status');if(el&&p&&!p.bloqueo&&link?.id===p.id&&Date.now()-link.at<60000)el.innerHTML='Si WhatsApp no se abrió, <a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">tocá acá para abrir el mensaje</a>.';}
 async function dv45Open(id,{capture=true}={}){
  if(!dv45Can())return;
@@ -3056,6 +3270,7 @@ function dv45RenderDetail(d){
   '<details><summary>Preguntas para avanzar con la captación</summary><p class="dv45-help">• ¿Qué te motiva a vender y en qué plazo te gustaría hacerlo?\n• ¿Qué valor tenés en mente y qué respuesta viene teniendo la publicación?\n• ¿Está ocupado y qué horarios tenemos para visitarlo?\n• ¿Qué documentación tenés disponible?\n• ¿Hay alguna inmobiliaria trabajando la venta o un acuerdo vigente?\nPróximo paso: coordinar una visita y acordar cómo seguir.</p></details>'+
   '<form id="dv45-form"><h4 style="margin-top:20px">Gestión compartida</h4><p class="dv45-help" id="dv45-shared">'+esc((g.ultimoPerfil?'Última gestión: '+g.ultimoPerfil+' · '+g.actualizado:'Todavía sin gestión registrada.'))+'</p><label>Estado<select name="estado">'+d.estados.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label><label>Notas<textarea name="notas" maxlength="4000" placeholder="Qué conversaron, necesidad y próximos pasos"></textarea></label><label>Próxima fecha<input type="date" name="proximaFecha"></label><label>Próxima acción<input name="proximaAccion" maxlength="300" placeholder="Ej. llamar para coordinar la tasación"></label><button class="btn" type="submit">Guardar gestión</button></form><div id="dv45-detail-status" class="dv45-state" role="status"></div>'+
   '<details style="margin-top:18px"><summary>Historial de esta ficha</summary>'+((d.historial||[]).map(x=>'<div class="dv45-history">'+esc(x.fecha)+' · '+esc(x.perfil)+'\n'+esc(x.tipo==='whatsappAbrir'?'WhatsApp abierto; envío sin confirmar':x.tipo==='confirmarEnvio'?'Envío confirmado':x.estado)+(x.notas?'\n'+esc(x.notas):'')+'</div>').join('')||'<p class="dv45-help">Sin movimientos todavía.</p>')+'</details>';
+ $('#dv45-sent').closest('.dv45-actions').insertAdjacentHTML('afterend',dv54ConfirmPanel(p,d.seguimientoAlConfirmar));
  const f=$('#dv45-form');for(const key of ['estado','notas','proximaFecha','proximaAccion'])f.elements[key].value=draft[key]??g[key]??'';
  if(Object.keys(draft).length)$('#dv45-detail-status').textContent='Se recuperó tu borrador de este dispositivo. Revisalo antes de guardar.';
  dv45SetMessage();dv45FormLock();dv45LinkNotice();
@@ -3095,11 +3310,11 @@ async function dv45Pump(){
       if(receipt.resultado?.id!==item.request.id)throw Object.assign(new Error('El comprobante no coincide con esta ficha. Se conservó el cambio para revisión.'),{definitive:true});
       if(DV45.detail?.id===item.request.id){
        if(item.request.tipo==='gestionar')dv45WriteLocal(dv45DraftKey(item.request.id),{});
-       else{dv45CaptureDraft();const draft=dv45ReadLocal(dv45DraftKey(item.request.id),{});if(draft.estado===DV45.detail.gestion.estado){draft.estado=receipt.resultado.gestion.estado;dv45WriteLocal(dv45DraftKey(item.request.id),draft);}}
+       else{dv45CaptureDraft();const draft=dv45ReadLocal(dv45DraftKey(item.request.id),{});for(const key of ['estado','proximaFecha','proximaAccion'])if(draft[key]===DV45.detail.gestion[key])draft[key]=receipt.resultado.gestion[key];dv45WriteLocal(dv45DraftKey(item.request.id),draft);}
       }else if(item.request.tipo==='gestionar')dv45WriteLocal(dv45DraftKey(item.request.id),{});
       DV45.queue=DV45.queue.filter(x=>x!==item);dv45WriteLocal('cola',DV45.queue);
       if(DV45.detail?.id===item.request.id){DV45.detail.gestion=receipt.resultado.gestion;if(activeNav==='c-duenos')dv45Open(item.request.id,{capture:false});}
-      dv45QueueNotice();dv45Notice('Gestión guardada en el CRM.');if(activeNav==='c-duenos')dv45Load();break;
+      DV45.home.readAt=0;dv45QueueNotice();dv45Notice('Gestión guardada en el CRM.');if(activeNav==='c-duenos')dv45Load();if(activeNav==='v-inicio')dv54HomeLoad(true);break;
      }
      receipt=null;
     }
@@ -3145,13 +3360,449 @@ document.addEventListener('click',async e=>{
    }
   }catch(error){dv45Notice(error.message,true);}finally{dv45FormLock();}
  }
- if(b.id==='dv45-sent')dv45Enqueue('confirmarEnvio',{});
+ if(b.id==='dv45-sent'){
+  const form=$('#dv54-confirm');
+  if(!form){dv45Enqueue('confirmarEnvio',{});return;}
+  form.hidden=false;form.elements.proximaFecha.focus();
+ }
 });
+const DV54_GROUPS={
+ respuesta:'Respondió · requiere próximo paso',
+ seguimiento:'Seguimiento pendiente',
+ apertura:'WhatsApp abierto · falta confirmar el envío',
+ nuevo:'Aviso listo para primer contacto'
+};
+function dv54Can(){return dv45Can()&&dv45Norm(current)==='stefano';}
+function dv54FollowDate(today=localToday()){
+ const date=new Date(today+'T12:00:00Z');
+ let remaining=3;
+ while(remaining){
+  date.setUTCDate(date.getUTCDate()+1);
+  if(date.getUTCDay()!==0&&date.getUTCDay()!==6)remaining--;
+ }
+ return date.toISOString().slice(0,10);
+}
+function dv54Home(){
+ if(!dv54Can())return '';
+ const {data,error}=DV45.home;
+ const rows=(data?.registros||[]).slice(0,4);
+ return '<section class="card home-queue" aria-labelledby="dv54-home-title">'+
+  '<div class="card-heading"><h2 id="dv54-home-title">Mis contactos de hoy'+(data?' <span class="home-count">'+data.total+'</span>':'')+'</h2>'+
+  '<button type="button" class="text-link" data-dv54-day>Abrir bandeja →</button></div>'+
+  (error?'<p class="home-source-error" role="status">'+esc(error)+'</p>':'')+
+  '<div class="home-rows">'+(rows.length?rows.map(p=>
+   '<article class="home-row"><div class="home-row-info"><strong>'+esc(p.address||p.id)+'</strong>'+
+   '<p>'+esc([p.city,DV54_GROUPS[p.grupoDia]].filter(Boolean).join(' · '))+'</p>'+
+   (p.proximaAccion?'<small>'+esc(p.proximaAccion)+'</small>':'')+'</div>'+
+   '<button type="button" class="btn ghost" data-dv54-day="'+esc(p.id)+'">Abrir ficha</button></article>').join(''):
+   '<p class="h50-empty">'+(data?'No hay contactos para hoy.':error?'Podés abrir Dueños Vende para revisar las fichas.':'Cargando Dueños Vende…')+'</p>')+'</div></section>';
+}
+async function dv54HomeLoad(force=false){
+ if(!dv54Can()||activeNav!=='v-inicio')return;
+ const home=DV45.home;
+ if(home.loading||(!force&&home.data&&Date.now()-home.readAt<120000))return;
+ home.loading=true;
+ try{
+  const data=await dv45Get('duenosVende',{vista:'hoy',pagina:1});
+  if(!data.bandejaDia)throw Error('La bandeja de hoy requiere actualizar Apps Script.');
+  if(DV45.home===home&&dv54Can()){
+   Object.assign(home,{data,error:'',readAt:Date.now()});
+  }
+ }catch(error){
+  if(DV45.home===home&&dv54Can())home.error=error.name==='AbortError'?'La bandeja demoró en cargar. Probá Actualizar.':error.message;
+ }finally{
+  home.loading=false;
+  if(DV45.home===home&&dv54Can()&&activeNav==='v-inicio')h50Render();
+ }
+}
+function dv54ConfirmPanel(p,supported){
+ if(!supported)return '';
+ const date=p.gestion.proximaFecha>localToday()?p.gestion.proximaFecha:dv54FollowDate();
+ const action=p.gestion.proximaFecha>localToday()?p.gestion.proximaAccion:'';
+ return '<form id="dv54-confirm" class="dv54-confirm" hidden>'+
+  '<p>Confirmá el envío después de mandar el mensaje. Podés ajustar el próximo contacto.</p>'+
+  '<label>Próximo contacto<input name="proximaFecha" type="date" value="'+esc(date)+'"></label>'+
+  '<label>Próxima acción<input name="proximaAccion" maxlength="300" value="'+esc(action||'Consultar si sigue disponible y proponer una conversación')+'"></label>'+
+  '<div class="dv45-actions"><button class="btn" type="submit">Registrar envío</button>'+
+  '<button class="btn ghost" type="button" id="dv54-noschedule">Registrar sin fecha</button></div></form>';
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-dv54-day],#dv54-noschedule');
+ if(!button)return;
+ if(button.id==='dv54-noschedule'){
+  if(!dv45Pending(DV45.detail?.id))dv45Enqueue('confirmarEnvio',{proximaFecha:'',proximaAccion:''});
+  return;
+ }
+ if(!dv54Can())return;
+ const id=button.dataset.dv54Day;
+ DV45.view='hoy';DV45.page=1;DV45.search=DV45.city=DV45.status='';
+ go('c-duenos');
+ if(id&&activeNav==='c-duenos')dv45Open(id);
+});
+document.addEventListener('submit',event=>{
+ if(event.target.id!=='dv54-confirm')return;
+ event.preventDefault();
+ const form=event.target;
+ const date=form.elements.proximaFecha.value;
+ const action=form.elements.proximaAccion.value.trim();
+ if(!date||!action){
+  dv45Notice('Completá la fecha y la próxima acción, o elegí Registrar sin fecha.',true);
+  return;
+ }
+ dv45Enqueue('confirmarEnvio',{proximaFecha:date,proximaAccion:action});
+});
+
 function dv45Resume(){if(!document.hidden&&dv45Can()){dv45Pump();if(activeNav==='c-duenos')dv45Load();}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){dv45CaptureDraft();DV45.controllers.forEach(c=>c.abort());}else dv45Resume();});
 window.addEventListener('pagehide',dv45CaptureDraft);window.addEventListener('pageshow',dv45Resume);window.addEventListener('online',dv45Resume);
 
 
+const EQ55_FORMAT=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',dateStyle:'short',timeStyle:'short'});
+const EQ55_TIME=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+let eq55State={};
+function eq55Reset(){
+  eq55State={home:null,list:null,homeAt:0,homeRequest:null,listRequest:0,pending:null,busy:false,
+    notice:'',properties:[],match:null,clients:[],chosen:null,searchEpoch:0,catalogEpoch:0,matchEpoch:0};
+}
+function eq55Can(){
+  const s=pin33Snapshot();
+  const nombre=dv45Norm(s?.nombre).replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+  return !!s&&s.nombre===current&&['stefano','stefano lurati','julio','julio lurati','julio c lurati','julio carlos lurati'].includes(nombre);
+}
+function eq55Assigned(t){return dv45Norm(t.asignado)===dv45Norm(current);}
+function eq55Open(t){return !['Hecho','Cancelada'].includes(t.estado);}
+function eq55Format(value){return Number.isFinite(Date.parse(value))?EQ55_FORMAT.format(new Date(value)):'';}
+function eq55Controls(t){
+  const mine=eq55Assigned(t),open=eq55Open(t),id=esc(t.id),b=(state,label)=>'<button type="button" class="btn ghost" data-eq-status="'+state+'" data-eq-task="'+id+'">'+label+'</button>';
+  return (mine&&open&&t.idConsulta?'<button type="button" class="btn" data-eq-wa="'+id+'">WhatsApp</button>':'')+
+    (mine&&open?b('Hecho','Hecho')+b('Necesito ayuda','Necesito ayuda'):'')+
+    (eq55Can()&&t.estado==='Necesito ayuda'?b('Pendiente','Volver a pendiente'):'')+
+    (eq55Can()&&open?b('Cancelada','Cancelar tarea'):'');
+}
+function eq55Card(t,short){
+  const late=eq55Open(t)&&Date.parse(t.vence)<Date.now();
+  return '<article class="card eq-item"><div class="eq-item-head"><div><h3>'+esc(t.categoria)+'</h3><p>'+
+    esc((short?'De '+t.creador:t.creador+' → '+t.asignado)+' · '+(eq55Format(t.vence)||'Sin fecha'))+
+    '</p></div><span class="assign-badge '+(late||t.estado==='Necesito ayuda'?'eq-warning':'')+'">'+
+    esc(t.estado+(late?' · Vencida':''))+'</span></div>'+
+    (t.cliente?'<p><strong>'+esc(t.cliente.nombre)+'</strong> · '+esc(t.cliente.propiedad||t.idConsulta)+'</p>':'')+
+    '<p class="eq-description">'+esc(t.descripcion)+'</p><p><strong>Resultado esperado</strong> '+esc(t.esperado)+'</p>'+
+    (t.envioConfirmado?'<p>Envío confirmado por '+esc(t.asignado)+' · '+esc(eq55Format(t.envioConfirmado))+'</p>':'')+
+    (t.nota?'<p class="eq-description"><strong>'+esc(t.actualizadoPor)+'</strong> · '+esc(t.nota)+'</p>':'')+
+    '<div class="eq-actions">'+eq55Controls(t)+'</div></article>';
+}
+function eq55HomeHTML(){
+  const d=eq55State.home;
+  const hasPending=!!eq55State.pending;
+  if(!d?.mias&&!hasPending)return '';
+  return '<section aria-labelledby="eq-home-title" class="eq-section"><div class="card-heading"><h2 id="eq-home-title">Mis tareas <span class="home-count">'+
+    (d?.mias||0)+'</span></h2><button type="button" class="text-link" data-go="v-equipo-tareas">Ver todas →</button></div>'+
+    (hasPending?'<p role="status">Hay un guardado que falta confirmar. <button class="text-link" type="button" data-eq-resume>Consultar guardado</button></p>':'')+
+    (d?.tareas||[]).map(t=>eq55Card(t,true)).join('')+'</section>';
+}
+async function eq55HomeLoad(force=false){
+  if(!current||!pin33Snapshot())return;
+  const s=eq55State,who=current;
+  if(s.homeRequest||(!force&&Date.now()-s.homeAt<60000))return;
+  const request=crmGet('equipoTareas',{vista:'mias',resumen:'1'});
+  s.homeRequest=request;
+  try{
+    const d=await request;
+    if(s!==eq55State||who!==current||d.modulo!==55)return;
+    s.home=d;
+  }catch(_){}
+  finally{
+    s.homeRequest=null;s.homeAt=Date.now();
+    if(s===eq55State&&who===current&&activeNav==='v-inicio')h50Render();
+  }
+}
+function eq55TasksPanel(){
+  return '<div class="card-heading"><h1>'+ (eq55Can()?'Tareas del equipo':'Mis tareas')+'</h1><div class="eq-actions">'+
+    (eq55Can()?'<button class="btn" type="button" data-eq-create>Asignar tarea</button>':'')+
+    '<button class="btn ghost" type="button" data-eq-refresh>Actualizar</button></div></div>'+
+    '<div id="eq-notice" role="status"></div><div id="eq-task-list" aria-live="polite"></div>';
+}
+function eq55Notice(msg){
+  eq55State.notice=msg;
+  for(const id of ['#eq-notice','#eq-form-status']){
+    const el=$(id);if(el)el.textContent=msg;
+  }
+}
+function eq55RenderList(){
+  const el=$('#eq-task-list'),d=eq55State.list;
+  if(!el||!d)return;
+  const ongoing=d.tareas.filter(eq55Open),completed=d.tareas.filter(t=>!eq55Open(t));
+  el.innerHTML=(eq55State.pending?'<p>Hay un guardado pendiente. <button class="text-link" type="button" data-eq-resume>Consultar guardado</button></p>':'')+
+    '<p>'+d.abiertas+' abiertas · '+d.cerradas+' cerradas</p>'+
+    (ongoing.length?ongoing.map(t=>eq55Card(t,false)).join(''):'<p class="card">No hay tareas abiertas.</p>')+
+    (completed.length?'<details><summary>Últimas tareas cerradas</summary>'+completed.map(t=>eq55Card(t,false)).join('')+'</details>':'');
+  if(eq55State.notice)eq55Notice(eq55State.notice);
+}
+async function eq55Load(){
+  const s=eq55State,epoch=++s.listRequest,el=$('#eq-task-list');
+  if(el&&!s.list)el.textContent='Cargando tareas…';
+  try{
+    const d=await crmGet('equipoTareas',{});
+    if(d.modulo!==55)throw Error('La Estación necesita la actualización de tareas en Apps Script.');
+    if(s!==eq55State||epoch!==s.listRequest)return;
+    s.list=d;eq55RenderList();
+  }catch(error){if(s===eq55State&&epoch===s.listRequest)eq55Notice(error.message);}
+}
+function eq55Find(id){
+  return eq55State.list?.tareas.find(t=>t.id===id)||eq55State.home?.tareas.find(t=>t.id===id);
+}
+function eq55Modal(title,body){
+  gcDialog('<div class="gc-title"><h3>'+esc(title)+'</h3><button class="btn ghost" type="button" data-gc-close>Cerrar</button></div>'+body+
+    '<p id="eq-form-status" role="status"></p>');
+}
+function eq55SelectClient(l){
+  eq55State.chosen=l;
+  const input=$('#eq-client-id'),label=$('#eq-client-label'),results=$('#eq-client-results');
+  if(!input||!label||!results)return;
+  input.value=l?.id||'';
+  label.textContent=l?[l.nombre,l.id,l.vendedor].filter(Boolean).join(' · '):'Sin consulta vinculada';
+  results.replaceChildren();
+}
+async function eq55Create(prefill={}){
+  if(!eq55Can())return;
+  const s=eq55State,profile=current;
+  if(!s.list){await eq55Load();if(s!==eq55State||profile!==current)return;}
+  if(!s.list){gcToast(s.notice||'No se pudo cargar el equipo.');return;}
+  const future=new Date(Date.now()+3600000);
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(future);
+  const options=(list,pick)=>list.map(v=>'<option '+(v===pick?'selected':'')+'>'+esc(v)+'</option>').join('');
+  eq55Modal('Asignar tarea','<form id="eq-create-form"><div class="gc-two">'+
+    '<label>Responsable<select name="asignado" required><option value="">Elegí a alguien</option>'+
+    options(s.list.vendedores,prefill.cliente?.vendedor)+'</select></label>'+
+    '<label>Tipo<select name="categoria">'+options(s.list.tipos,prefill.categoria)+'</select></label>'+
+    '<label>Vence el<input type="date" name="dia" min="'+localToday()+'" value="'+today+'" required></label>'+
+    '<label>Hora de Rosario<input type="time" name="hora" value="'+EQ55_TIME.format(future)+'" required></label></div>'+
+    '<label>Instrucción concreta<textarea name="descripcion" maxlength="1000" required>'+esc(prefill.descripcion||'')+'</textarea></label>'+
+    '<label>Resultado esperado<input name="esperado" maxlength="350" value="'+esc(prefill.esperado||'')+'" required></label>'+
+    '<label>Consulta vinculada, opcional<input id="eq-client-search" type="search" placeholder="Nombre, dirección o ID"></label>'+
+    '<button class="btn ghost" type="button" data-eq-search>Buscar consulta</button>'+
+    '<div id="eq-client-results"></div><p><span id="eq-client-label"></span> <button type="button" class="text-link" data-eq-clear>Quitar vínculo</button></p>'+
+    '<input type="hidden" name="idConsulta" id="eq-client-id">'+
+    '<details '+(prefill.borrador?'open':'')+'><summary>Borrador de WhatsApp, opcional</summary>'+
+    '<textarea aria-label="Borrador de WhatsApp" name="borrador" maxlength="1800">'+esc(prefill.borrador||'')+'</textarea></details>'+
+    '<button type="submit" class="btn">Asignar</button></form>');
+  eq55SelectClient(prefill.cliente||null);
+}
+async function eq55Search(){
+  const s=eq55State,epoch=++s.searchEpoch,container=$('#eq-client-results'),input=$('#eq-client-search');
+  if(!container||!input)return;
+  const q=input.value.trim();
+  if(q.length<2){container.textContent='Ingresá al menos dos caracteres.';return;}
+  container.textContent='Buscando…';
+  try{
+    const data=await crmGet('equipoBuscarConsulta',{buscar:q});
+    if(s!==eq55State||epoch!==s.searchEpoch||!container.isConnected)return;
+    s.clients=data.clientes||[];
+    container.innerHTML=s.clients.length?s.clients.map((l,i)=>'<button class="text-link eq-result" type="button" data-eq-pick="'+i+'">'+
+      esc([l.nombre,l.id,l.propiedad,l.vendedor].filter(Boolean).join(' · '))+'</button>').join(''):'No se encontraron consultas activas.';
+  }catch(error){if(container.isConnected&&epoch===s.searchEpoch)container.textContent=error.message;}
+}
+function eq55Result(id,estado){
+  const t=eq55Find(id);
+  if(!t)return;
+  eq55Modal(estado,'<form id="eq-status-form" data-task="'+esc(id)+'" data-revision="'+t.revision+'" data-status="'+esc(estado)+'">'+
+    '<p>'+esc(t.descripcion)+'</p>'+
+    '<label>'+(estado==='Necesito ayuda'?'¿En qué te trabaste?':'Resultado o nota, opcional')+
+    '<textarea name="nota" maxlength="600" '+(estado==='Necesito ayuda'?'required':'')+'></textarea></label>'+
+    (estado==='Hecho'&&t.idConsulta?'<label class="gc-check"><input type="checkbox" name="confirmado"> Ya envié el WhatsApp al cliente</label>':'')+
+    '<button class="btn" type="submit">Guardar</button></form>');
+}
+async function eq55WhatsApp(id){
+  const s=eq55State;
+  eq55Modal('WhatsApp','<div id="eq-wa-content">Preparando el contacto…</div>');
+  const el=$('#eq-wa-content');
+  try{
+    const data=await crmGet('equipoTareaWhatsApp',{id});
+    if(s!==eq55State||!el.isConnected)return;
+    const tel=String(data.telefono||'');
+    if(!/^\d{10,15}$/.test(tel))throw Error('No hay un teléfono válido.');
+    const link='https://wa.me/'+tel+(data.borrador?'?text='+encodeURIComponent(data.borrador):'');
+    el.innerHTML=(data.borrador?'<p class="eq-description">'+esc(data.borrador)+'</p>':'')+
+      '<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Abrir chat</a>';
+  }catch(error){if(el.isConnected)el.textContent=error.message;}
+}
+function eq55Key(){return 'lurati_equipo_operacion_'+dv45Norm(current);}
+function eq55Pending(){
+  try{return JSON.parse(sessionStorage.getItem(eq55Key())||'null');}catch(_){return null;}
+}
+async function eq55Write(payload){
+  const s=eq55State,key=eq55Key();
+  if(s.busy)return;
+  let p=s.pending;
+  if(payload&&p){eq55Notice('Primero consultá el guardado que sigue pendiente.');return;}
+  if(payload){
+    p={...payload,accion:'equipoTarea',requestId:gcUid().replace(/^gc_/,'eq_')};
+    try{sessionStorage.setItem(key,JSON.stringify(p));}catch(_){eq55Notice('No se pudo guardar el comprobante en este navegador.');return;}
+    s.pending=p;
+  }
+  if(!p)return;
+  const form=$('#eq-create-form,#eq-status-form'),button=form?.querySelector('button[type=submit]');
+  if(button)button.disabled=true;
+  s.busy=true;eq55Notice('Guardando…');
+  try{
+    const status=()=>crmGet('equipoTareaEstado',{requestId:p.requestId});
+    let d=payload?{estado:'pendiente'}:await status();
+    if(s!==eq55State)return;
+    if(d.estado==='pendiente'){
+      fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{});
+      for(let i=0;i<7&&d.estado==='pendiente';i++){
+        await new Promise(resolve=>setTimeout(resolve,i?1200:550));
+        if(s!==eq55State)return;
+        d=await status();
+      }
+    }
+    if(s!==eq55State)return;
+    if(d.estado==='pendiente')throw Error('El guardado todavía no está confirmado. Podés consultarlo y reintentar sin duplicarlo.');
+    sessionStorage.removeItem(key);s.pending=null;
+    if(d.estado==='error'){eq55Notice(d.error);eq55RenderList();return;}
+    if(d.estado!=='guardado')throw Error('El CRM devolvió un estado inesperado.');
+    if((form?.isConnected||!payload&&$('#eq-form-status'))&&$('#gc-dialog')?.open)$('#gc-dialog').close();
+    s.homeAt=0;eq55Notice('Tarea guardada.');
+    if(activeNav==='v-equipo-tareas')await eq55Load();
+    if(activeNav==='v-inicio')await eq55HomeLoad(true);
+    if(activeNav==='v-direccion')dirLoad();
+    gcToast('Tarea guardada.');
+  }catch(error){
+    if(s===eq55State){eq55Notice(error.message);eq55RenderList();if(activeNav==='v-inicio')h50Render();}
+  }finally{if(s===eq55State)s.busy=false;if(button)button.disabled=false;}
+}
+
+function eq55CrucePanel(){
+  return '<div class="card-heading"><h1>Compradores y tasaciones</h1><button type="button" class="btn ghost" data-go="v-direccion">Dirección comercial</button></div>'+
+    '<form class="card" id="eq-stock-search"><h3>Encontrar compradores para una propiedad</h3><label>Dirección, zona o tipo<input name="buscar" type="search" placeholder="Ej. Mendoza, Centro, Depto"></label>'+
+    '<button class="btn" type="submit">Buscar en stock</button><div id="eq-stock-results" aria-live="polite"></div></form>'+
+    '<details class="card" id="eq-tasacion"><summary>Preparar reunión de tasación</summary><form id="eq-valuation">'+
+    '<div class="gc-two"><label>Dirección<input name="direccion" required maxlength="150"></label>'+
+    '<label>Zona<input name="zona" required maxlength="100"></label><label>Tipo<select name="tipo" required><option>Depto</option><option>Casa</option><option>Lote</option><option>Local</option><option>Galpón</option><option>Cochera</option></select></label>'+
+    '<label>Dormitorios, si corresponde<input name="dorms" type="number" min="0" max="30"></label>'+
+    '<label>Precio de referencia para comparar compradores · USD<input name="valor" type="number" min="1000" required></label>'+
+    '<label>Rango sugerido · USD<input name="rango" maxlength="150" placeholder="Ej. 105.000–115.000"></label>'+
+    '<label>Fecha de revisión<input name="revision" type="date"></label></div>'+
+    '<label>Comparables revisados y fuente<textarea name="comparables" maxlength="1800" placeholder="Dirección, similitudes, valor y si es publicado o de cierre"></textarea></label>'+
+    '<label>Plan de difusión<textarea name="difusion" maxlength="1000"></textarea></label>'+
+    '<div class="eq-actions"><button class="btn" type="submit">Cruzar con compradores</button><button class="btn ghost" type="button" data-eq-copy>Preparar resumen para copiar</button></div>'+
+    '<textarea aria-label="Resumen para la tasación" id="eq-summary" readonly hidden></textarea></form></details>'+
+    '<section class="card" id="eq-match-results" aria-live="polite"></section>';
+}
+async function eq55Catalog(query=''){
+  const s=eq55State,epoch=++s.catalogEpoch,el=$('#eq-stock-results');
+  if(!el)return;
+  el.textContent='Actualizando stock…';
+  try{
+    const d=await crmGet('equipoCatalogo',{buscar:query});
+    if(s!==eq55State||!el.isConnected||epoch!==s.catalogEpoch)return;
+    s.properties=d.propiedades||[];
+    el.innerHTML=(s.properties.length?'<p>'+d.total+' resultados. Se muestran hasta 35.</p>':'<p>'+(query?'No se encontraron inmuebles disponibles.':'Buscá una propiedad o revisá el stock. Acá aparecen las altas y cambios de precio que registró la Estación.')+'</p>')+
+      s.properties.map((p,i)=>'<div class="eq-result"><span><strong>'+esc(p.dir+(p.unidad?' · '+p.unidad:''))+'</strong><br>'+
+      esc([p.tipo,p.zona,p.valor,p.novedad,p.fecha?eq55Format(p.fecha):''].filter(Boolean).join(' · '))+'</span>'+
+      '<button class="btn ghost" type="button" data-eq-cross="'+i+'">Ver compradores</button></div>').join('');
+  }catch(error){if(el.isConnected&&epoch===s.catalogEpoch)el.textContent=error.message;}
+}
+async function eq55Match(p){
+  const s=eq55State,epoch=++s.matchEpoch,el=$('#eq-match-results');
+  if(!el)return;
+  el.textContent='Cruzando perfiles…';
+  try{
+    const params=p.id?{id:p.id,origen:p.origen,dir:p.dir,unidad:p.unidad||''}:p;
+    const d=await crmGet('equipoCruzar',params);
+    if(s!==eq55State||!el.isConnected||epoch!==s.matchEpoch)return;
+    s.match={...d,paraTasacion:!p.id};
+    el.innerHTML='<h3>'+esc(d.propiedad.dir||d.propiedad.zona)+'</h3><p><strong>'+d.total+' búsquedas compatibles</strong> en la base activa. Confirmá interés y requisitos particulares.</p>'+
+      d.compradores.map((l,i)=>'<div class="eq-result"><span><strong>'+esc(l.nombre)+'</strong> · '+esc(l.id)+' · '+esc(l.vendedor)+
+      '<br>'+esc(l.motivos.join(' · '))+'</span><button class="btn ghost" type="button" data-eq-match-task="'+i+'">'+
+      (p.id?'Preparar alternativa':'Asignar verificación')+'</button></div>').join('');
+  }catch(error){if(el.isConnected&&epoch===s.matchEpoch)el.textContent=error.message;}
+}
+function eq55MatchTask(i){
+  const m=eq55State.match,l=m?.compradores[i],p=m?.propiedad;
+  if(!l||!p)return;
+  const dir=p.dir+(p.unidad?' · '+p.unidad:'');
+  const nombre=l.nombre.trim().split(/\s+/)[0];
+  const draft=m.paraTasacion?'':'Hola'+(nombre?' '+nombre:'')+', ¿cómo estás? Vi una opción en '+dir+
+    ' que puede encajar con lo que buscabas. ¿Querés que te pase más detalles?'+(p.link?'\n\n'+p.link:'');
+  eq55Create({cliente:l,categoria:m.paraTasacion?'Preparar búsqueda':'Enviar alternativas',
+    descripcion:m.paraTasacion?'Confirmá si el cliente mantiene la búsqueda en '+p.zona+' y su presupuesto.':
+      'Revisá la ficha de '+dir+' y, si sigue vigente, mandale la alternativa. Motivos: '+l.motivos.join(', ')+'.',
+    esperado:m.paraTasacion?'Búsqueda y requisitos confirmados.':'Interés del cliente y próximo paso registrado.',borrador:draft});
+}
+function eq55RestorePlan(){
+  const form=$('#eq-valuation');
+  if(!form)return;
+  try{
+    const saved=JSON.parse(localStorage.getItem('lurati_tasacion_'+dv45Norm(current))||'null');
+    if(saved)for(const [field,value] of Object.entries(saved)){
+      if(form.elements[field]&&typeof value==='string')form.elements[field].value=value;
+    }
+  }catch(_){}
+}
+document.addEventListener('input',event=>{
+  const form=event.target.closest('#eq-valuation');
+  if(!form||!eq55Can())return;
+  try{localStorage.setItem('lurati_tasacion_'+dv45Norm(current),JSON.stringify(Object.fromEntries(new FormData(form))));}catch(_){}
+});
+async function eq55CopyPlan(){
+  const form=$('#eq-valuation'),el=$('#eq-summary');
+  if(!form||!el)return;
+  const d=Object.fromEntries(new FormData(form));
+  const lines=[d.direccion&&'Propiedad · '+d.direccion,[d.tipo,d.zona].filter(Boolean).join(' · '),
+    d.rango&&'Rango sugerido · USD '+d.rango,d.comparables&&'Comparables revisados\n'+d.comparables,
+    d.difusion&&'Plan de difusión\n'+d.difusion,d.revision&&'Próxima revisión · '+d.revision.split('-').reverse().join('/')];
+  el.hidden=false;el.value=lines.filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(el.value);gcToast('Resumen de tasación copiado.');}
+  catch(_){el.focus();el.select();}
+}
+function eq55Meeting(){
+  const end=localToday(),from=new Date(end+'T12:00:00Z');
+  from.setUTCDate(from.getUTCDate()-6);
+  const start=from.toISOString().slice(0,10);
+  DIR34.filters.desde=start;DIR34.filters.hasta=end;
+  const form=$('#dir-filters');
+  if(form){form.elements.desde.value=start;form.elements.hasta.value=end;}
+  dirLoad();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if(d.eqCreate!==undefined)eq55Create();
+  else if(d.eqRefresh!==undefined)eq55Load();
+  else if(d.eqSearch!==undefined)eq55Search();
+  else if(d.eqPick!==undefined)eq55SelectClient(eq55State.clients[Number(d.eqPick)]);
+  else if(d.eqClear!==undefined)eq55SelectClient(null);
+  else if(d.eqStatus&&d.eqTask)eq55Result(d.eqTask,d.eqStatus);
+  else if(d.eqWa)eq55WhatsApp(d.eqWa);
+  else if(d.eqResume!==undefined)eq55Write();
+  else if(d.eqMeeting!==undefined&&eq55Can())eq55Meeting();
+  else if(d.eqCross!==undefined&&eq55State.properties[Number(d.eqCross)])eq55Match(eq55State.properties[Number(d.eqCross)]);
+  else if(d.eqMatchTask!==undefined)eq55MatchTask(Number(d.eqMatchTask));
+  else if(d.eqCopy!==undefined)eq55CopyPlan();
+  else if(d.eqDirCase){
+    const l=DIR34.data?.alertas.flatMap(a=>a.casos).concat(DIR34.data?.reunion?.casos||[]).find(x=>x.id===d.eqDirCase);
+    if(l)eq55Create({cliente:l,categoria:'Recuperar consulta',
+      descripcion:'Revisá el último contacto y retomá la consulta por '+(l.propiedad||'la búsqueda')+'.',
+      esperado:'Confirmar interés y acordar el próximo paso.'});
+  }
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(!['eq-create-form','eq-status-form','eq-stock-search','eq-valuation'].includes(f.id))return;
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(f));
+  if(f.id==='eq-stock-search')eq55Catalog(data.buscar);
+  else if(f.id==='eq-valuation')eq55Match({direccion:data.direccion,zona:data.zona,tipo:data.tipo,dorms:data.dorms,valor:data.valor});
+  else if(f.id==='eq-create-form')eq55Write({tipo:'crear',...data});
+  else eq55Write({tipo:'actualizar',id:f.dataset.task,revision:Number(f.dataset.revision),estado:f.dataset.status,nota:data.nota,confirmado:data.confirmado==='on'});
+});
+window.addEventListener('focus',()=>{
+  if(activeNav==='v-equipo-tareas'&&current)eq55Load();
+});
+
+eq55Reset();
 pin33Init();
 
 
@@ -3179,7 +3830,10 @@ async function rxMessageBaseV29(id){
  if(a?.id===id&&!a.propiedadId){const l=leadFromId(a.idConsulta)||a.cliente;const who=current,epoch=RX.epoch,anchor=document.createElement('a');anchor.dataset.waid=l.id;anchor.className='lead-wa';anchor.href=waLink(l);await openWhatsappComposer(anchor);if(who!==current||epoch!==RX.epoch||WMSG_CTX?.id!==l.id)return;Object.assign(WMSG_CTX,{propiedad:'Búsqueda por actualizar',link:'',tipo:'',precio:'',dorms:'',zona:'',banos:'',m2:'',cochera:'',exterior:'',reactivation:{original:a.propiedadOriginal,busqueda:true}});$('#wmsg-property').textContent='Búsqueda por actualizar';if(![...$('#wmsg-model').options].some(o=>o.value==='Reactivar consulta'))$('#wmsg-model').add(new Option('Reactivar consulta','Reactivar consulta'));$('#wmsg-model').value=wmsgHasRecontacto()?'Recontacto':'Reactivar consulta';refreshWhatsappMessage();updateIosWhatsappLink();return;}
  return rxMessageBaseV28(id);
 }
-function defaultWhatsappMessage(ctx,modelo){if(modelo==='Recontacto'&&wmsgHasRecontacto(current||ctx.vendedor))return wmsgRecontacto(ctx);if(modelo==='Reactivar consulta'&&ctx.reactivation?.busqueda)return 'Hola '+(ctx.nombre||'').split(/\s+/)[0]+', ¿cómo estás? Soy '+(current||ctx.vendedor)+', de Lurati Consultora Inmobiliaria.\n\nTiempo atrás nos consultaste por '+(ctx.reactivation.original||'una propiedad')+'. ¿Seguís buscando o ya lo resolviste?\n\nSi seguís buscando, contame qué zona, cantidad de dormitorios y presupuesto manejás hoy para revisar opciones que te sirvan.';return defaultWhatsappMessageBaseV28(ctx,modelo);}
+function defaultWhatsappMessage(ctx,modelo){
+  if(modelo==='Recontacto')return wmsgRecontacto(ctx);
+  return defaultWhatsappMessageBaseV28(ctx,modelo);
+}
 document.addEventListener('input',e=>{if(e.target.id==='rx-search')rxApplyFilters();});
 document.addEventListener('change',e=>{if(e.target.id==='rx-priority-only')rxApplyFilters();});
 
@@ -3190,7 +3844,7 @@ function dirGroupTable(title,rows){return '<section class="dir-card"><h3>'+dirEs
 function dirReportHTML(d,preview){
  const c=d.cohorte,q=d.calidad,a=d.alertas,total=c.consultas,pct=n=>total?Math.round(n/total*100):0;
  const stages=[['Consultas ingresadas',c.consultas,'IDs válidos dentro del período.'],['Perfil mínimo coherente',c.perfil,'Cinco datos mínimos y sin discrepancia de teléfono.'],['Con visita realizada',c.visita,'Registro de visita Realizada; no basta “Visita coordinada”.'],['Con oferta declarada',c.oferta,'Estado o movimiento explícito de Oferta / Reserva.'],['Venta confirmada',c.venta,'Sin una fuente de cierre no se informa cero ventas.']];
- const important=[['Pendientes recientes',a.find(x=>x.key==='aceptarNuevo').total,'Sin primer contacto registrado después de 20 min'],['Reactivaciones pendientes',a.find(x=>x.key==='aceptarReactivacion').total,'Separadas de consultas recién ingresadas'],['Seguimientos vencidos',a.find(x=>x.key==='vencidos').total,'Revisar compromiso y próximo contacto'],['Sin próximo paso',a.find(x=>x.key==='sinProximo').total,'Consultas en gestión sin fecha válida']];
+ const important=[['Pendientes recientes',a.find(x=>x.key==='aceptarNuevo').total,'Sin contacto confirmado después de 10 min'],['Reactivaciones pendientes',a.find(x=>x.key==='aceptarReactivacion').total,'Separadas de consultas recién ingresadas'],['Seguimientos vencidos',a.find(x=>x.key==='vencidos').total,'Revisar compromiso y próximo contacto'],['Sin próximo paso',a.find(x=>x.key==='sinProximo').total,'Consultas en gestión sin fecha válida']];
  return '<div class="dir-status"><span class="dir-dot"></span>Lectura del CRM · '+dirEscape(new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(d.fechaLectura)))+' · '+dirNumber(d.cartera.consultas)+' consultas en la cartera filtrada</div>'+
  '<section class="dir-kpis">'+important.map(([title,n,note])=>'<article class="dir-kpi"><span>'+dirEscape(title)+'</span><strong>'+dirNumber(n)+'</strong><small>'+dirEscape(note)+'</small></article>').join('')+'</section>'+
  '<p class="dir-muted">Los avisos anteriores revisan toda la cartera filtrada, incluidas consultas antiguas. El período se aplica al embudo y a las comparaciones de abajo.</p>'+
@@ -3198,7 +3852,9 @@ function dirReportHTML(d,preview){
  (c.perfilConDiscrepancia?'<p class="dir-warning">'+dirNumber(c.perfilConDiscrepancia)+' perfiles tienen los campos mínimos completos, pero requieren conciliar el teléfono. Quedan fuera del indicador de perfil coherente.</p>':'')+
  (c.visitaSoloEstado?'<p class="dir-warning">'+dirNumber(c.visitaSoloEstado)+' consultas dicen “Visitó” sin un registro de visita Realizada asociado.</p>':'')+'</section>'+
  '<div class="dir-columns"><section class="dir-card"><h3>Actividad de la cartera dentro del período</h3><dl class="dir-facts">'+[['Contactos confirmados',d.actividad.contactos],['Aperturas / mensajes preparados en WhatsApp',d.actividad.aperturasWhatsapp],['Aceptaciones históricas registradas',d.actividad.aceptaciones],['Actualizaciones de perfil',d.actividad.perfilesActualizados]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+dirNumber(v)+'</dd></div>').join('')+'</dl><p class="dir-muted">Una apertura o un mensaje preparado no demuestra que el cliente respondió. La actividad se cuenta por movimiento de la cartera filtrada y puede incluir responsables anteriores; el embudo, por consulta.</p></section><section class="dir-card"><h3>Aceptación histórica · circuito anterior</h3><strong class="dir-big">'+dirNumber(d.aceptacion.en10)+' / '+dirNumber(d.aceptacion.medidas)+'</strong><p>aceptaciones históricas en hasta 10 minutos</p><p class="dir-muted">Se excluyen reactivaciones antiguas y asignaciones sin una aceptación fechada. Desde v40 no se requiere aceptar consultas. Estas cifras anteriores se conservan como historial.</p></section></div>'+
- '<section class="dir-card"><span class="dir-eyebrow">Revisión de 10–15 minutos</span><h2>Dónde intervenir</h2><p class="dir-muted">Una consulta puede aparecer en más de un aviso. Se muestran hasta 40 casos por categoría.</p>'+a.map(x=>'<details class="dir-issue"><summary><span>'+dirEscape(x.titulo)+'</span><b>'+dirNumber(x.total)+'</b></summary><p class="dir-muted">'+dirEscape(x.detalle)+'</p>'+(!x.total?'<p>No hay casos en esta lectura.</p>':preview?'<p class="dir-muted">La versión conectada permite revisar las consultas de esta categoría. Esta vista previa no contiene nombres ni teléfonos de clientes.</p>':x.casos.map(l=>'<div class="dir-case"><div><strong>'+dirEscape(l.nombre)+'</strong><span>'+dirEscape(l.id)+' · '+dirEscape(l.vendedor)+'</span><small>'+dirEscape(l.propiedad)+' · '+dirEscape(l.estado)+'</small></div><button type="button" class="btn ghost" data-dir-client="'+dirEscape(l.id)+'">Ver en búsquedas</button></div>').join(''))+'</details>').join('')+'</section>'+
+ '<section class="dir-card"><span class="dir-eyebrow">Revisión de 10–15 minutos</span><h2>Dónde intervenir</h2><p class="dir-muted">Una consulta puede aparecer en más de un aviso. Se muestran hasta 40 casos por categoría.</p>'+a.map(x=>'<details class="dir-issue"><summary><span>'+dirEscape(x.titulo)+'</span><b>'+dirNumber(x.total)+'</b></summary><p class="dir-muted">'+dirEscape(x.detalle)+'</p>'+(!x.total?'<p>No hay casos en esta lectura.</p>':preview?'<p class="dir-muted">La versión conectada permite revisar las consultas de esta categoría. Esta vista previa no contiene nombres ni teléfonos de clientes.</p>':x.casos.map(l=>'<div class="dir-case"><div><strong>'+dirEscape(l.nombre)+'</strong><span>'+dirEscape(l.id)+' · '+dirEscape(l.vendedor)+'</span><small>'+dirEscape(l.propiedad)+' · '+dirEscape(l.estado)+(x.key==='aceptarNuevo'?' · '+l.esperaMinutos+' min':'')+'</small></div><div class="eq-actions"><button type="button" class="btn ghost" data-eq-dir-case="'+dirEscape(l.id)+'">Asignar tarea</button>'+(current==='Stefano'?'<button type="button" class="btn ghost" data-dir-client="'+dirEscape(l.id)+'">Ver búsqueda</button>':'')+'</div></div>').join(''))+'</details>').join('')+'</section>'+
+ (d.reunion?'<section class="dir-card"><h2>Visitas realizadas en el período · '+dirNumber(d.reunion.visitas)+'</h2>'+
+ d.reunion.casos.map(v=>'<div class="dir-case"><div><strong>'+dirEscape(v.nombre)+'</strong><span>'+dirEscape([v.dia,v.propiedad,v.vendedor].join(' · '))+'</span><small>'+dirEscape(v.nota||'Sin devolución registrada')+'</small></div><button type="button" class="btn ghost" data-eq-dir-case="'+dirEscape(v.id)+'">Asignar tarea</button></div>').join('')+'</section>':'')+
  dirGroupTable('Por vendedor actual',d.porVendedor)+dirGroupTable('Por canal registrado',d.porCanal)+dirGroupTable('Por inmueble consultado',d.porPropiedad)+
  '<section class="dir-card dir-quality"><span class="dir-eyebrow">Antes de automatizar decisiones</span><h2>Calidad del CRM completo</h2><dl class="dir-facts">'+[['Teléfonos de perfil que no coinciden con su consulta',q.telefonosDiscrepantes],['Registros sin ID o nombre, excluidos',q.filasInvalidas],['Filas con ID duplicado, excluidas',q.idsDuplicados],['Perfiles duplicados',q.perfilesDuplicados],['Consultas sin fecha de ingreso interpretable',q.sinFechaIngreso],['Visitas con fecha incompleta o sin año',q.visitasSinFecha],['Fechas de seguimiento que contienen texto',q.seguimientosTexto],['Consultas de publicidad sin campaña identificada',q.campanasSinDetalle]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+dirNumber(v)+'</dd></div>').join('')+'</dl><p class="dir-warning">Agenda comercial compartida: '+(q.agendaCompartida?'hay una fuente disponible.':'todavía no aparece su hoja en esta lectura. Se conservan las visitas anteriores como otra fuente.')+'</p><p class="dir-muted">Los datos se vinculan por ID de consulta. Las discrepancias se señalan para conciliar; este tablero no cambia teléfonos, perfiles ni responsables.</p></section>'+
  '<details class="dir-card"><summary>Cómo leer estas cifras</summary><ul>'+d.notas.map(n=>'<li>'+dirEscape(n)+'</li>').join('')+'</ul></details>';
@@ -3208,13 +3864,13 @@ function dirReportHTML(d,preview){
 const DIR34={data:null,epoch:0,error:'',filters:{desde:'',hasta:'',vendedor:'',canal:'',propiedad:''}};
 function dirReset(){DIR34.epoch++;DIR34.data=null;DIR34.error='';DIR34.filters={desde:'',hasta:'',vendedor:'',canal:'',propiedad:''};}
 function dirPanel(){
- if(current!=='Stefano')return '<div class="card">Dirección comercial está reservada a Stefano.</div>';
+ if(!eq55Can())return '<div class="card">Dirección comercial está reservada a Julio y Stefano.</div>';
  const f=DIR34.filters,today=localToday();f.desde=f.desde||today.slice(0,8)+'01';f.hasta=f.hasta||today;
- return '<div class="dir-heading"><div><div class="eyebrow">Dirección comercial</div><h1 class="dir-title">El equipo, de un vistazo.</h1><p class="sub">Pendientes para resolver y avances con respaldo en el CRM.</p></div></div><form id="dir-filters" class="dir-card dir-controls"><label>Ingreso desde<input name="desde" type="date" value="'+dirEscape(f.desde)+'" max="'+today+'" required></label><label>Hasta<input name="hasta" type="date" value="'+dirEscape(f.hasta)+'" max="'+today+'" required></label><label>Responsable actual<select name="vendedor" id="dir-seller"><option value="">Todos</option></select></label><label>Canal<select name="canal" id="dir-channel"><option value="">Todos</option></select></label><label>Inmueble<input name="propiedad" type="search" value="'+dirEscape(f.propiedad)+'" placeholder="Dirección o referencia"></label><button class="btn" type="submit">Actualizar tablero</button></form><div id="dir-report" aria-live="polite"></div>';
+ return '<div class="dir-heading"><div><div class="eyebrow">Dirección comercial</div><h1 class="dir-title">El equipo, de un vistazo.</h1><p class="sub">Pendientes para resolver y avances con respaldo en el CRM.</p></div></div><div class="eq-actions"><button class="btn" type="button" data-eq-create>Asignar tarea</button><button class="btn ghost" type="button" data-go="v-equipo-cruce">Compradores y tasaciones</button><button class="btn ghost" type="button" data-eq-meeting>Revisión de 7 días</button></div><form id="dir-filters" class="dir-card dir-controls"><label>Ingreso desde<input name="desde" type="date" value="'+dirEscape(f.desde)+'" max="'+today+'" required></label><label>Hasta<input name="hasta" type="date" value="'+dirEscape(f.hasta)+'" max="'+today+'" required></label><label>Responsable actual<select name="vendedor" id="dir-seller"><option value="">Todos</option></select></label><label>Canal<select name="canal" id="dir-channel"><option value="">Todos</option></select></label><label>Inmueble<input name="propiedad" type="search" value="'+dirEscape(f.propiedad)+'" placeholder="Dirección o referencia"></label><button class="btn" type="submit">Actualizar tablero</button></form><div id="dir-report" aria-live="polite"></div>';
 }
 function dirOptions(){const f=DIR34.filters,d=DIR34.data;if(!d)return;for(const [id,items,value]of [['dir-seller',d.opciones.vendedores,f.vendedor],['dir-channel',d.opciones.canales,f.canal]]){const el=document.getElementById(id);if(el){el.innerHTML='<option value="">Todos</option>'+items.map(v=>'<option value="'+dirEscape(v)+'" '+(v===value?'selected':'')+'>'+dirEscape(v)+'</option>').join('');}}}
 async function dirLoad(){
- const who=current,epoch=++DIR34.epoch,el=document.getElementById('dir-report');if(who!=='Stefano'||!el)return;
+ const who=current,epoch=++DIR34.epoch,el=document.getElementById('dir-report');if(!eq55Can()||!el)return;
  el.innerHTML='<div class="dir-card">Leyendo consultas, perfiles, actividad y visitas…</div>';
  try{const d=await crmGet('direccionComercial',{...DIR34.filters});if(who!==current||epoch!==DIR34.epoch)return;if(!d.cohorte||!Array.isArray(d.alertas))throw new Error('Instalá el código v34 de Apps Script para consultar Dirección comercial.');DIR34.data=d;DIR34.filters=d.filtros;DIR34.error='';el.innerHTML=dirReportHTML(d,false);dirOptions();}
  catch(e){if(who===current&&epoch===DIR34.epoch){DIR34.error=e.message;el.innerHTML='<div class="dir-card"><p class="dir-warning">'+dirEscape(e.message)+'</p><button type="button" class="btn ghost" id="dir-retry">Reintentar</button></div>';}}
@@ -3336,21 +3992,16 @@ function wmsgHasRecontacto(vendedor=current){
   const n=normTxt(vendedor).trim().replace(/\s+/g,' ');
   return ['tomas','tomas debailleux','belen','belen lopez','cintia'].includes(n);
 }
-function wmsgModels(vendedor=current){return wmsgHasRecontacto(vendedor)?['Recontacto',...MESSAGE_MODELS]:[...MESSAGE_MODELS];}
+function wmsgModels(vendedor=current, recontactar=false){return recontactar||wmsgHasRecontacto(vendedor)?['Recontacto',...MESSAGE_MODELS]:[...MESSAGE_MODELS];}
 function wmsgConfigureModels(){
   const select=$('#wmsg-model');if(!select)return;
-  select.innerHTML=wmsgModels().map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
-  select.value=wmsgHasRecontacto()?'Recontacto':'Corto y formal';
+  select.innerHTML=wmsgModels(current,!!WMSG_CTX?.isRecontactar).map(m=>'<option value="'+esc(m)+'">'+esc(MESSAGE_MODEL_LABELS[m]||m)+'</option>').join('');
+  select.value=WMSG_CTX?.isRecontactar?'Recontacto':'Corto y formal';
 }
 function wmsgRecontacto(ctx){
-  const nombre=String(ctx.nombre||'').trim().split(/\s+/)[0];
-  const asesor=String(current||ctx.vendedor||'').trim().split(/\s+/)[0];
-  const saludo=nombre?'Hola '+nombre+', ¿cómo estás?':'Hola, ¿cómo estás?';
-  const firma=asesor?'Soy '+asesor+', de Lurati Consultora Inmobiliaria.':'Te escribo de Lurati Consultora Inmobiliaria.';
-  return saludo+' '+firma+'\n\n'+
-    'Te escribo para saber si seguís buscando una propiedad y ayudarte con opciones que se ajusten a lo que necesitás.\n\n'+
-    'Si seguís buscando, contame qué zona preferís, cuántos dormitorios necesitás y qué presupuesto tenés en mente.';
+  return wmsgIntroduction(ctx)+'\n\nQuería retomar tu consulta y saber si seguís buscando propiedad. ¿Mantenés la misma zona o cambió algo desde entonces? Si me contás qué estás priorizando hoy, puedo acercarte opciones más ajustadas.';
 }
+
 function wmsgMessageText(texto,ctx=WMSG_CTX,modelo=$('#wmsg-model')?.value){
   const txt=wm41Render(String(texto||''),ctx?.nombre||'').trim();
   return modelo==='Recontacto'?txt:withPropertyLink(txt,ctx?.link);
