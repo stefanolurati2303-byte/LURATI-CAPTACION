@@ -335,12 +335,15 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
   margin-bottom: 18px;
 }
 .home-work-grid .card { margin: 0; min-width: 0; }
-.home-queue .card-heading, .home-profiles .card-heading { flex-wrap: wrap; }
-.home-queue h2, .home-profiles h2 { font-size: 19px; }
+.home-queue .card-heading, .home-profiles .card-heading {
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: 12px;
+}
+.home-queue h2, .home-profiles h2 { font-size: 19px; line-height: 1.3; }
 .home-queue .card-heading p { margin-top: 4px; }
 .home-count {
   display: inline-block;
@@ -370,11 +373,15 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
 .home-filter[data-home-agenda="vencidos"][aria-pressed="true"] { background: var(--bordo); border-color: var(--bordo); }
 .home-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
+}
+.home-row-with-icon {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: start;
 }
 .home-row:last-child { border-bottom: 0; }
 .home-row .avatar, .home-row-icon {
@@ -387,13 +394,14 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
   color: var(--green);
 }
 .home-row-icon svg { width: 16px; height: 16px; }
-.home-row-info { overflow-wrap: anywhere; }
+.home-row-info { min-width: 0; overflow-wrap: anywhere; }
 .home-row-info strong { font-size: 14px; }
-.home-row-info p { margin: 2px 0; color: var(--ink); font-size: 12px; }
+.home-row-info p { margin: 2px 0; color: var(--muted); font-size: 12px; }
 .home-row-info small, .home-list-note { color: var(--muted); font-size: 12px; }
 .home-row-info .home-overdue, .home-source-error { color: var(--bordo); }
 .home-row-info .home-overdue { font-weight: 650; }
-.home-row .btn { min-height: 35px; padding: 5px 10px; font-size: 12px; }
+.home-row .btn { min-height: 36px; padding: 6px 12px; font-size: 12px; }
+.home-row > .btn { justify-self: end; white-space: nowrap; }
 .home-row-actions { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; justify-content: flex-end; max-width: 150px; }
 .home-row-actions .text-link { min-height: 30px; }
 .home-list-note { padding-top: 8px; }
@@ -408,13 +416,14 @@ body{font-size:14px}.wrap{max-width:none;margin:0;padding:0 0 0 238px}.topbar{he
   .home-work-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 520px) {
-  .home-work-grid .card, .home-profiles { padding: 14px; }
+  .home-queue, .home-work-grid .card, .home-profiles { padding: 14px; }
+  .home-queue .card-heading, .home-profiles .card-heading { column-gap: 8px; row-gap: 4px; }
   .home-heading { align-items: center; gap: 8px; margin-bottom: 18px; }
   .home-heading h1 { font-size: 24px; }
   .home-heading .btn { margin-top: 0; padding-inline: 10px; }
   .home-row-appointment { grid-template-columns: 32px minmax(0, 1fr); }
   .home-row-actions { grid-column: 2; max-width: none; justify-content: flex-start; }
-  .home-row .btn, .home-row-actions .text-link { min-height: 40px; }
+  .home-row .btn, .home-row-actions .text-link { min-height: 44px; }
 }
 </style>
 <style>
@@ -2192,7 +2201,7 @@ function h50Agenda(data){
 }
 function h50AppointmentRow(a,ready,filter){
  const date=a.dia===localToday()?'Hoy, '+a.hora:a.dia.split('-').reverse().join('/')+' · '+a.hora;
- return '<article class="home-row home-row-appointment"><div class="home-row-icon" aria-hidden="true">'+icon(a.tipo==='Visita'?'visits':'clock')+'</div>'+
+ return '<article class="home-row home-row-with-icon home-row-appointment"><div class="home-row-icon" aria-hidden="true">'+icon(a.tipo==='Visita'?'visits':'clock')+'</div>'+
   '<div class="home-row-info"><strong>'+esc(a.cliente||'Cliente sin nombre')+'</strong>'+
   '<p>'+esc(a.tipo+(a.propiedad?' · '+a.propiedad:''))+'</p>'+
   '<small class="'+(filter==='vencidos'?'home-overdue':'')+'">'+esc(date+(a.estado?' · '+a.estado:''))+'</small>'+
@@ -2207,7 +2216,7 @@ function h50NewLeads(data){
  return '<section class="card home-queue" aria-labelledby="home-new-title"><div class="card-heading"><div><h2 id="home-new-title">Consultas nuevas'+(data?' <span class="home-count">'+total+'</span>':'')+'</h2>'+
   '<p>Últimos 30 días</p></div><button type="button" class="text-link" data-go="v-leads">Ver clientes →</button></div>'+
   '<div class="home-rows">'+(rows.length?rows.slice(0,HOME_LIST_LIMIT).map(l=>
-   '<article class="home-row"><div class="avatar" aria-hidden="true">'+esc(initials(l.nombre||'Cliente'))+'</div>'+
+   '<article class="home-row home-row-with-icon"><div class="avatar" aria-hidden="true">'+esc(initials(l.nombre||'Cliente'))+'</div>'+
    '<div class="home-row-info"><strong>'+esc(l.nombre||'Cliente sin nombre')+'</strong><p>'+esc(l.propiedad||'Inmueble por definir')+'</p>'+
    (l.fecha?'<small>'+esc(l.fecha.split('-').reverse().join('/'))+'</small>':'')+'</div>'+
    '<button type="button" class="btn" data-client="'+esc(l.id)+'">Atender</button></article>').join(''):
@@ -3394,8 +3403,10 @@ function dv54Home(){
    '<article class="home-row"><div class="home-row-info"><strong>'+esc(p.address||p.id)+'</strong>'+
    '<p>'+esc([p.city,DV54_GROUPS[p.grupoDia]].filter(Boolean).join(' · '))+'</p>'+
    (p.proximaAccion?'<small>'+esc(p.proximaAccion)+'</small>':'')+'</div>'+
-   '<button type="button" class="btn ghost" data-dv54-day="'+esc(p.id)+'">Abrir ficha</button></article>').join(''):
-   '<p class="h50-empty">'+(data?'No hay contactos para hoy.':error?'Podés abrir Dueños Vende para revisar las fichas.':'Cargando Dueños Vende…')+'</p>')+'</div></section>';
+   '<button type="button" class="btn ghost" data-dv54-day="'+esc(p.id)+'" aria-label="Abrir ficha de '+esc(p.address||p.id)+'">Abrir ficha</button></article>').join(''):
+   '<p class="h50-empty">'+(data?'No hay contactos para hoy.':error?'Podés abrir Dueños Vende para revisar las fichas.':'Cargando Dueños Vende…')+'</p>')+'</div>'+
+  (rows.length&&data.total>rows.length?'<p class="home-list-note">Mostrando '+rows.length+' de '+data.total+' contactos.</p>':'')+
+  '</section>';
 }
 async function dv54HomeLoad(force=false){
  if(!dv54Can()||activeNav!=='v-inicio')return;
